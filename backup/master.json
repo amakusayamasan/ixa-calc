@@ -5199,27 +5199,27 @@
    "speed": 20
   },
   "omweh4atb4yhc": {
-   "atk": 31,
+   "atk": 30,
    "branch": "兵器兵科",
-   "def": 33,
+   "def": 32,
    "destroy": 17,
    "name": "鉄砲足軽",
    "order": 9,
    "speed": 10
   },
   "omweh4av421s5": {
-   "atk": 32,
+   "atk": 31,
    "branch": "兵器兵科",
-   "def": 32,
+   "def": 31,
    "destroy": 20,
    "name": "鉄砲騎馬",
    "order": 10,
    "speed": 10
   },
   "omweh4awbj5r8": {
-   "atk": 33,
+   "atk": 32,
    "branch": "兵器兵科",
-   "def": 31,
+   "def": 30,
    "destroy": 16,
    "name": "焙烙火矢",
    "order": 11,
@@ -5383,7 +5383,7 @@
  },
  "config": {
   "main": {
-   "avgCost": 5,
+   "avgCost": 4.5,
    "people": 280
   }
  }
