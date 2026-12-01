@@ -325,4 +325,3 @@ $('mmigrate').addEventListener('click', async e => {
     m.textContent = '保存できませんでした(' + logErr(er) + ')';
   }
 });
-

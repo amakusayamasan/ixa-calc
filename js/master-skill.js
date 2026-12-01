@@ -1,5 +1,5 @@
 // マスタ管理画面:スキルの編集画面(上の段・特殊効果のチェックと設定の枠・TR表の列・説明文)
-// 使うファイル:core.js、fields.js、skills.js、master.js(調べ方:node tests/deps.js)
+// 使うファイル:core.js、fields.js、skills.js、master.js、main.js(調べ方:node tests/deps.js)
 /* 兵士攻撃力加算(防御スキルなら兵士防御力加算) */
 const saddStat = d => ({ 攻撃: '攻撃', 防御: '防御', '攻撃・防御': '攻撃・防御' })[skillSide(d)];
 const saddLabel = d => `兵士${saddStat(d)}力加算`;
@@ -118,10 +118,6 @@ function skillEditorBody(d) {
     ini ? ['noMimic', '模倣', 'flag'] : ['mimic', '模倣', 'mimic'],
     !mm && ['onlyTo', '効果の対象', 'onlyto'],
   ].filter(Boolean);
-  /* 総バフの設定・倍枠の設定(掛け方・対象・自分を数えるか)は、特殊効果のチェックのすぐ下に枠でまとめて出す */
-  const tbCountBox = ini && ef.total ? countBox(d, 'tb', `総${sw(d)}バフの掛け方`, tbCountNote(d)) : '';
-  const mulCountBox = ini && ef.mul ? countBox(d, 'mul', '倍枠の掛け方', mulCountNote(d)) : '';
-  /* 係数の掛け方が「部隊内の兵科・兵種の数」:数える兵科・兵種と、自身をカウントするか(上の段のすぐ下に枠で) */
   const coefCountBox =
     coefByOf(d) === 'branch' && !mm
       ? `<fieldset class="subbox"><legend>係数の設定(部隊内の兵科・兵種の数)</legend>${countBox(d, 'coef', '', coefCountNote())}</fieldset>`
@@ -130,67 +126,13 @@ function skillEditorBody(d) {
     coefByOf(d) === 'same' && !mm
       ? `<div class="field"><div class="checks">${checkbox('id="f-coefMaxTr"', toFlag(d.coefMaxTr), '係数は部隊内武将のTRの最大値を参照')}</div></div>`
       : '';
-  /* 特殊効果のチェック(並び順は EFFECT_ORDER) */
-  const effects = effectOrder(d)
-    .map(k => {
-      if (EXTRA_EFFS.some(([x]) => x === k))
-        return checkbox(`data-effx="${k}"`, ef[k], EXTRA_EFFS.find(([x]) => x === k)[1]);
-      if (k === 'dup') return checkbox('data-eff="dup"', dupOn(d), '重複上限');
-      if (k === 'leader') return checkbox('data-eff2="leader"', ef.leader, '部隊長限定');
-      if (k === 'enemy') return checkbox('data-eff2="enemy"', ef.enemy, '敵火力加算');
-      if (k === 'split') return checkbox('data-eff2="split"', ef.split, '攻撃と防御で値を分ける');
-      if (k === 'cut') return checkbox('data-eff2="cut"', ef.cut, 'コスト減');
-      if (k === 'tmax') return checkbox('data-eff2="tmax"', ef.tmax, '兵数を最大に揃える');
-      if (k === 'sadd') return checkbox('data-eff2="sadd"', ef.sadd, saddLabel(d));
-      return checkbox(`data-eff="${k}"`, ef[k], effLabel(d, k));
-    })
-    .join('');
-  /* 特殊効果のチェックで出てくる設定は、チェックのすぐ下に枠でまとめて出す(チェックの並び順) */
-  const subbox = (title, inner) => `<fieldset class="subbox"><legend>${title}</legend>${inner}</fieldset>`;
-  const subs = [
-    mulCountBox && subbox('倍枠の設定', mulCountBox),
-    ini &&
-      ef.stat &&
-      subbox(
-        `${effLabel(d, 'stat')}の設定`,
-        `<p class="note">チェックを入れると、この武将本人だけにかかります。チェックなしなら、部隊のどこにいても部隊全員にかかります。</p><div class="field"><div class="checks">${checkbox('data-eff2="self"', ef.self, `${effLabel(d, 'stat')}は本人のみ`)}</div></div>`,
-      ),
-    tbCountBox && subbox(`総${sw(d)}バフの設定`, tbCountBox),
-    ini &&
-      ef.troop &&
-      subbox(
-        '兵数加算の設定',
-        `<p class="note">兵数加算を足す相手(ほかの武将)を選びます。「すべて」ならほかの武将全員、「姫」「剣豪」なら武将マスタで姫・剣豪の武将だけに足します。</p>` +
-          `<div class="field"><div class="checks">${TROOP_TO.map(([v, l]) => checkbox(`name="troopto" value="${v}"`, troopToOf(d).includes(v), l)).join('')}</div></div>` +
-          '<p class="note">チェックを入れると、この武将本人の兵数にも足します。</p>' +
-          `<div class="field"><div class="checks">${checkbox('data-eff2="troopSelf"', ef.troopSelf, '自身の兵数も増やす')}</div></div>`,
-      ),
-    ini &&
-      ef.sadd &&
-      subbox(
-        `${saddLabel(d)}の設定`,
-        countBox(d, 'sadd', '', '') +
-          `<p class="note">${saddLabel(d)} = TR表の値 × 部隊内のコスト減の合計(部隊のコスト合計 − 自合流使用コスト)。上で選んだ兵科・兵種の武将の兵士${saddStat(d)}力に足します。部隊長だけで効くスキルは「部隊長限定」にもチェックします。</p>`,
-      ),
-    ef.cut &&
-      subbox(
-        'コスト減の設定',
-        `<div class="grid">${fieldHtml(d, 'cutBy', 'コストの減らし方', 'cutby')}</div>` +
-          '<p class="note">自合流使用コストを減らします。「スキルを付けた武将のコスト分」は、このスキルを付けた武将の武将コストだけ減らします(同じ武将に複数付けても1回だけ)。「決めた数値」は、TR表の「コスト減」の値だけ減らします。部隊内のコスト減は全部合計し、自合流使用コストは0より下がりません。</p>',
-      ),
-    ef.tmax &&
-      subbox(
-        '兵数を最大に揃えるの設定',
-        '<p class="note">本丸防御陣形に配置したときだけ、この武将の兵数を陣形内でいちばん多い兵数と同じにします。防御部隊の計算だけで効きます。揃える兵数は、部隊計算(防御部隊)の「兵数バフ」の「陣形内の最大兵数」で決めます。</p>',
-      ),
-    dupOn(d) &&
-      subbox(
-        '重複上限の設定',
-        `<div class="grid">${fieldHtml(d, 'dupMax', '重複上限(部隊内で効果が出る数)', 'number')}</div>`,
-      ),
-  ]
-    .filter(Boolean)
-    .join('');
+  /* 特殊効果のチェックと、チェックで出てくる設定の枠(どちらも EFFECTS の並び順) */
+  const effs = effectsOf(d),
+    effects = effs.map(e => checkbox(`data-${e.input}="${e.k}"`, effOn(d, e.k), e.label(d))).join(''),
+    subs = effs
+      .filter(e => e.box && effOn(d, e.k))
+      .map(e => `<fieldset class="subbox"><legend>${e.box[0](d)}</legend>${e.box[1](d)}</fieldset>`)
+      .join('');
   return (
     `<div class="grid">${fields.map(([f, l, t]) => fieldHtml(d, f, l, t)).join('')}</div>
     ${coefMaxBox}${coefCountBox}
@@ -253,35 +195,158 @@ function skillNotes(d) {
     notes.push('防御スキルの値は、攻撃部隊の計算では使いません(倍枠通常・倍枠極限は使います)。');
   return notes.filter(Boolean);
 }
-/* 特殊効果のチェックとTR表の列の並び。初期スキルとスキルで出すものが違う */
-const EFFECT_ORDER_INIT = [
-  'split',
-  'speed',
-  'hisho',
-  'fukutsu',
-  'muzin',
-  'mul',
-  'leader',
-  'stat',
-  'total',
-  'troop',
-  'sadd',
-  'enemy',
-  'cut',
-  'tmax',
-  'dup',
+/* ---------- 特殊効果の一覧(ここ1か所で定義) ----------
+   k:キー、kind:'init'(初期スキルだけ)/'both'、input:チェックの属性(data-eff / data-eff2 / data-effx)、
+   label:チェックの文言、cols:チェックしたときにTR表に増える列、box:チェックのすぐ下に出す設定の枠 [見出し, 中身]。
+   並び順がそのまま、チェックの並び・設定の枠の並び・TR表の列の並びになる。
+   新しい特殊効果を足すときは、ここに1行足し、計算(cards.js / unit.js / calc.js)と Excel(excel.js)を対応させる */
+const subNote = t => `<p class="note">${t}</p>`;
+const checksRow = inner => `<div class="field"><div class="checks">${inner}</div></div>`;
+const EFFECTS = [
+  {
+    k: 'split',
+    kind: 'both',
+    input: 'eff2',
+    label: () => '攻撃と防御で値を分ける',
+    /* 攻撃or防御が「攻撃・防御」のときだけ(模倣スキルは出さない) */
+    show: d => skillSide(d) === '攻撃・防御' && (toFlag(d.init) === 1 || !isMimic(d)),
+  },
+  /* TRごとに値を持つ効果(速度スキル・飛翔・不屈・無尽) */
+  ...['speed', 'hisho', 'fukutsu', 'muzin'].map(k => {
+    const l = EXTRA_EFFS.find(([x]) => x === k)[1];
+    return { k, kind: 'both', input: 'effx', label: () => l, cols: () => [[k, l]] };
+  }),
+  {
+    k: 'mul',
+    kind: 'init',
+    input: 'eff',
+    label: d => effLabel(d, 'mul'),
+    cols: d =>
+      mulInitLv(d)
+        ? []
+        : [
+            ['mulNormal', '倍枠通常'],
+            ['mulLimit', '倍枠極限'],
+            ...(mulCounts(d)
+              ? [
+                  ['mulNormalCoef', '倍枠係数(通常)'],
+                  ['mulLimitCoef', '倍枠係数(極限)'],
+                ]
+              : []),
+          ],
+    box: [() => '倍枠の設定', d => countBox(d, 'mul', '倍枠の掛け方', mulCountNote(d))],
+  },
+  { k: 'leader', kind: 'init', input: 'eff2', label: () => '部隊長限定' },
+  {
+    k: 'stat',
+    kind: 'init',
+    input: 'eff',
+    label: d => effLabel(d, 'stat'),
+    cols: d => [['statBuff', `素${sw(d)}バフ(倍率)`]],
+    box: [
+      d => `${effLabel(d, 'stat')}の設定`,
+      d =>
+        subNote(
+          'チェックを入れると、この武将本人だけにかかります。チェックなしなら、部隊のどこにいても部隊全員にかかります。',
+        ) + checksRow(checkbox('data-eff2="self"', effsOf(d).self, `${effLabel(d, 'stat')}は本人のみ`)),
+    ],
+  },
+  {
+    k: 'total',
+    kind: 'init',
+    input: 'eff',
+    label: d => effLabel(d, 'total'),
+    cols: d => [
+      ['totalBuff', `総${sw(d)}バフ(%)`],
+      ...(tbCoefOn(d) ? [['tbCoef', `総${sw(d)}バフ係数(%)`]] : []),
+    ],
+    box: [d => `総${sw(d)}バフの設定`, d => countBox(d, 'tb', `総${sw(d)}バフの掛け方`, tbCountNote(d))],
+  },
+  {
+    k: 'troop',
+    kind: 'init',
+    input: 'eff',
+    label: d => effLabel(d, 'troop'),
+    cols: () => [['troopAdd', '兵数加算']],
+    box: [
+      () => '兵数加算の設定',
+      d =>
+        subNote(
+          '兵数加算を足す相手(ほかの武将)を選びます。「すべて」ならほかの武将全員、「姫」「剣豪」なら武将マスタで姫・剣豪の武将だけに足します。',
+        ) +
+        checksRow(
+          TROOP_TO.map(([v, l]) => checkbox(`name="troopto" value="${v}"`, troopToOf(d).includes(v), l)).join(
+            '',
+          ),
+        ) +
+        subNote('チェックを入れると、この武将本人の兵数にも足します。') +
+        checksRow(checkbox('data-eff2="troopSelf"', effsOf(d).troopSelf, '自身の兵数も増やす')),
+    ],
+  },
+  {
+    k: 'sadd',
+    kind: 'init',
+    input: 'eff2',
+    label: saddLabel,
+    cols: d => [['soldierAdd', `${saddLabel(d)}(コスト減1につき)`]],
+    box: [
+      d => `${saddLabel(d)}の設定`,
+      d =>
+        countBox(d, 'sadd', '', '') +
+        subNote(
+          `${saddLabel(d)} = TR表の値 × 部隊内のコスト減の合計(部隊のコスト合計 − 自合流使用コスト)。上で選んだ兵科・兵種の武将の兵士${saddStat(d)}力に足します。部隊長だけで効くスキルは「部隊長限定」にもチェックします。`,
+        ),
+    ],
+  },
+  { k: 'enemy', kind: 'init', input: 'eff2', label: () => '敵火力加算' },
+  {
+    k: 'cut',
+    kind: 'both',
+    input: 'eff2',
+    label: () => 'コスト減',
+    cols: d => (cutByOf(d) === 'value' ? [['costCut', 'コスト減']] : []),
+    box: [
+      () => 'コスト減の設定',
+      d =>
+        `<div class="grid">${fieldHtml(d, 'cutBy', 'コストの減らし方', 'cutby')}</div>` +
+        subNote(
+          '自合流使用コストを減らします。「スキルを付けた武将のコスト分」は、このスキルを付けた武将の武将コストだけ減らします(同じ武将に複数付けても1回だけ)。「決めた数値」は、TR表の「コスト減」の値だけ減らします。部隊内のコスト減は全部合計し、自合流使用コストは0より下がりません。',
+        ),
+    ],
+  },
+  {
+    k: 'tmax',
+    kind: 'both',
+    input: 'eff2',
+    label: () => '兵数を最大に揃える',
+    box: [
+      () => '兵数を最大に揃えるの設定',
+      () =>
+        subNote(
+          '本丸防御陣形に配置したときだけ、この武将の兵数を陣形内でいちばん多い兵数と同じにします。防御部隊の計算だけで効きます。揃える兵数は、部隊計算(防御部隊)の「兵数バフ」の「陣形内の最大兵数」で決めます。',
+        ),
+    ],
+  },
+  {
+    k: 'dup',
+    kind: 'both',
+    input: 'eff',
+    label: () => '重複上限',
+    box: [
+      () => '重複上限の設定',
+      d => `<div class="grid">${fieldHtml(d, 'dupMax', '重複上限(部隊内で効果が出る数)', 'number')}</div>`,
+    ],
+  },
 ];
-const EFFECT_ORDER_SKILL = ['split', 'speed', 'hisho', 'fukutsu', 'muzin', 'cut', 'tmax', 'dup'];
-/* 「攻撃と防御で値を分ける」は、攻撃or防御が「攻撃・防御」のときだけ(模倣スキルは出さない) */
-const effectOrder = d =>
-  (toFlag(d.init) === 1 ? EFFECT_ORDER_INIT : EFFECT_ORDER_SKILL).filter(
-    k => k !== 'split' || (skillSide(d) === '攻撃・防御' && (toFlag(d.init) === 1 || !isMimic(d))),
-  );
+/* このスキルに出す特殊効果(初期スキルなら全部、スキルなら kind が both のもの) */
+const effectsOf = d =>
+  EFFECTS.filter(e => (toFlag(d.init) === 1 || e.kind === 'both') && (!e.show || e.show(d)));
+const effectOrder = d => effectsOf(d).map(e => e.k);
+/* チェックが入っているか(重複上限だけは dupOn で判定) */
+const effOn = (d, k) => (k === 'dup' ? dupOn(d) : !!effsOf(d)[k]);
 /* TR表の列:TR・素スキル上昇率・係数(模倣は模倣倍率)のあとに、チェックした特殊効果の列を上の並び順で */
 function skillTrCols(d) {
-  const ini = toFlag(d.init) === 1,
-    ef = effsOf(d),
-    b = sw(d);
+  const ini = toFlag(d.init) === 1;
   const head =
     !ini && isMimic(d)
       ? [
@@ -290,28 +355,7 @@ function skillTrCols(d) {
           ['mimicRate', '模倣倍率'],
         ]
       : SKILL_TR;
-  const colsOf = {
-    mul: mulInitLv(d)
-      ? []
-      : [
-          ['mulNormal', '倍枠通常'],
-          ['mulLimit', '倍枠極限'],
-          ...(mulCounts(d)
-            ? [
-                ['mulNormalCoef', '倍枠係数(通常)'],
-                ['mulLimitCoef', '倍枠係数(極限)'],
-              ]
-            : []),
-        ],
-    stat: [['statBuff', `素${b}バフ(倍率)`]],
-    total: [['totalBuff', `総${b}バフ(%)`], ...(tbCoefOn(d) ? [['tbCoef', `総${b}バフ係数(%)`]] : [])],
-    troop: [['troopAdd', '兵数加算']],
-    sadd: [['soldierAdd', `${saddLabel(d)}(コスト減1につき)`]],
-    cut: cutByOf(d) === 'value' ? [['costCut', 'コスト減']] : [],
-  };
-  for (const [k, l] of EXTRA_EFFS) colsOf[k] = [[k, l]];
-  const on = k => (k === 'dup' ? dupOn(d) : ef[k]);
-  const cols = [...head, ...effectOrder(d).flatMap(k => (on(k) && colsOf[k]) || [])];
+  const cols = [...head, ...effectsOf(d).flatMap(e => (e.cols && effOn(d, e.k) && e.cols(d)) || [])];
   return splitOn(d) ? splitCols(cols) : cols;
 }
 /* 攻撃と防御で値を分けるスキルのTR表:攻撃の列のあとに、同じ項目の防御の列(項目名+D)を並べる */
