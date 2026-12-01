@@ -693,7 +693,7 @@ function skillNotes(d) {
   ];
   if (ini)
     notes.push(
-      `素${b}バフ〜総${b}バフは、このスキルを初期スキルに持つ武将に効く値です。兵数加算は、同じ部隊の他の武将(対象を姫・剣豪にしたときはその武将だけ)の兵数に足します(空欄なら0。「自身の兵数も増やす」なら本人にも足す)。`,
+      `素${b}バフ〜総${b}バフは、このスキルを初期スキルに持つ武将に効く値です。素${b}バフ・総${b}バフは倍率で入れます(25%上昇なら1.25)。総${b}バフ係数だけは%のまま(4.5%なら4.5)。兵数加算は、同じ部隊の他の武将(対象を姫・剣豪にしたときはその武将だけ)の兵数に足します(空欄なら0。「自身の兵数も増やす」なら本人にも足す)。`,
       ef.stat &&
         (ef.self
           ? `素${b}バフは本人だけにかかります。`
@@ -775,8 +775,8 @@ function skillTrCols(d) {
               ]
             : []),
         ],
-    stat: [['statBuff', `素${b}バフ`]],
-    total: [['totalBuff', `総${b}バフ`], ...(tbCoefOn(d) ? [['tbCoef', `総${b}バフ係数(%)`]] : [])],
+    stat: [['statBuff', `素${b}バフ(倍率)`]],
+    total: [['totalBuff', `総${b}バフ(倍率)`], ...(tbCoefOn(d) ? [['tbCoef', `総${b}バフ係数(%)`]] : [])],
     troop: [['troopAdd', '兵数加算']],
     sadd: [['soldierAdd', `${saddLabel(d)}(コスト減1につき)`]],
     cut: cutByOf(d) === 'value' ? [['costCut', 'コスト減']] : [],
@@ -1165,6 +1165,11 @@ function skillEffectMissing(d) {
     for (const [f, l] of cols)
       if (!hasV(t[f]))
         return `TR${N(t.tr)}の「${l}」を入力してください(特殊効果にチェックを入れた項目は必須です)`;
+  /* 素バフ・総バフは倍率(25%上昇なら1.25)。%のまま(10以上)入れると火力が何十倍にもなるので止める */
+  for (const t of trsOf(d))
+    for (const f of ['statBuff', 'totalBuff', 'statBuffD', 'totalBuffD'])
+      if (hasV(t[f]) && N(t[f]) >= 10)
+        return `TR${N(t.tr)}の素バフ・総バフが${N(t[f])}になっています。倍率で入れてください(例:25%上昇なら1.25、80%上昇なら1.8)`;
   return '';
 }
 function clean(coll, d) {
