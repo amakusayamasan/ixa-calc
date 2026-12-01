@@ -267,7 +267,7 @@ function breakdownHtml(x, r) {
     ],
     [
       `総${m.st}バフ`,
-      '×' + fmt(x.tb, 2),
+      '×' + fmt(x.tb, 4),
       x.tbMc != null ? `${x.tbKind}${x.tbMc}人${x.tbMul > 1 ? `・無尽×${fmt(x.tbMul, 2)}` : ''}` : '',
     ],
   ];
@@ -290,7 +290,7 @@ function updateResults() {
   $('r-hime').textContent = on
     .map(([to, o]) => `${ONLY_SHORT[to]} ${fmt(o.skill, 1)}(素${MD().st} ${fmt(o.base, 1)})`)
     .join(' / ');
-  $('r-buff').textContent = fmt(r.buff, 2);
+  $('r-buff').textContent = fmt(r.buff, 4);
   $('r-special').textContent = r.rei + ' / ' + r.hi;
   $('r-enemy').textContent = r.enemyN ? `${fmt(r.enemyAdd)}(${r.enemyN}人)` : '0';
   r.rows.forEach((x, i) => {
