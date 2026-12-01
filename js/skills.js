@@ -119,6 +119,27 @@ const SPLIT_FIELDS = [
   'mulNormalCoef',
   'mulLimitCoef',
 ];
+/* ---------- 総バフの単位 ----------
+   総バフはゲームの表記どおり%で入れる(55%上昇なら55)。素バフは倍率(3倍なら3)のまま。
+   前は総バフも倍率(1.55)で入れていたので、tbUnit が 'pct' でないスキルは倍率として読み、%に直して扱う */
+const TB_FIELDS = ['totalBuff', 'totalBuffD'];
+const tbPct = d => d?.tbUnit === 'pct';
+const multToPct = v => Math.round((N(v) - 1) * 100 * 10000) / 10000;
+/* スキルを総バフ%の形にしたコピー(すでに%ならそのまま) */
+function skillToPct(d) {
+  if (!d || tbPct(d)) return d;
+  return {
+    ...d,
+    tbUnit: 'pct',
+    trs: (d.trs || []).map(t => {
+      const o = { ...t };
+      for (const f of TB_FIELDS) if (hasV(o[f])) o[f] = multToPct(o[f]);
+      return o;
+    }),
+  };
+}
+/* 計算に使う総バフの倍率(%なら 1 + %/100) */
+const tbMult = (d, v) => (!hasV(v) ? 1 : tbPct(d) ? 1 + N(v) / 100 : N(v));
 function modeTr(d, t) {
   if (!t || mode !== 'def' || !splitOn(d)) return t;
   const o = { ...t };
@@ -155,7 +176,7 @@ const derivedEffs = d => {
     speed: has('speed'),
     stat: ne1('statBuff'),
     mul: ne1('mulNormal') || ne1('mulLimit') || mulCounts(d) || mulInitLv(d),
-    total: ne1('totalBuff') || tbCoefOn(d),
+    total: (tbPct(d) ? tr.some(t => N(t.totalBuff) !== 0) : ne1('totalBuff')) || tbCoefOn(d),
     troop: tr.some(t => N(t.troopAdd) !== 0),
     cut: has('costCut'),
     tmax: false,
@@ -262,6 +283,7 @@ function dupLimit(d) {
 /* ---------- 保存するときの形(画面から保存するとき) ---------- */
 /* スキル:種類(スキル/初期スキル)・模倣・特殊効果のチェックに合わせて、使う項目だけを残す */
 function normalizeSkill(d) {
+  d = skillToPct(d);
   return {
     init: toFlag(d.init),
     side: skillSide(d),
@@ -269,6 +291,7 @@ function normalizeSkill(d) {
     ...(!toFlag(d.init) && isMimic(d) ? { mimic: mimicOf(d) } : {}),
     ...(toFlag(d.init) ? { noMimic: toFlag(d.noMimic) } : {}),
     name: String(d.name).trim(),
+    tbUnit: 'pct',
     muzin: effsOf(d).muzin ? Math.max(0, ...d.trs.map(t => N(t.muzin))) : 0,
     xskill: toFlag(d.init) ? 0 : toFlag(d.xskill),
     noAdd: toFlag(d.noAdd),

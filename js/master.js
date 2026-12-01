@@ -162,7 +162,7 @@ const LIST_COLS = {
     ['防御上昇率', 0, d => orDash(d.growthDef, v => fmt(N(v), 2))],
     ['TR', 1, d => trRange({ trs: cardTrs(d) })],
     ['最大TRの初期スキル', 0, d => fmt(initBase(d, lastTr(d)), 1)],
-    ['最大TRの総攻バフ', 0, d => fmt(N(cardT(d, lastTr(d).tr)?.totalBuff), 2)],
+    ['最大TRの総攻バフ', 0, d => `${fmt((N(cardT(d, lastTr(d).tr)?.totalBuff) - 1) * 100, 2)}%`],
     ['姫', 0, d => (toFlag(d.hime) ? '姫' : '—')],
     ['剣豪', 0, d => (toFlag(d.kengou) ? '剣豪' : '—')],
     ['無尽', 0, d => (cardMuzin(d) > 0 ? fmt(cardMuzin(d), 2) : '—')],
@@ -328,14 +328,15 @@ function openEditor(coll, id, kind) {
       id,
       data: d
         ? {
-            ...d,
+            /* 総バフは%で開く(前の倍率の形なら%に直す) */
+            ...skillToPct(d),
             side: skillSide(d),
             init: isInitSkill(d) ? 1 : 0,
             muzin: N(d.muzin),
             /* 重複上限はスキル全体で1つ。TRごとに持っていた古いスキルは、いちばん大きい値で開く */
             ...(dupOn(d) ? { dupMax: skillDupMax(d) || 2 } : {}),
             /* TRごとの無尽がない古いスキルは、スキル全体の無尽をTR表に入れて開く */
-            trs: (d.trs || []).map(t =>
+            trs: (skillToPct(d).trs || []).map(t =>
               effsOf(d).muzin && !hasV(t.muzin) ? { ...t, muzin: skillMuzin(d, t.tr) } : t,
             ),
             xskill: toFlag(d.xskill),
@@ -345,6 +346,7 @@ function openEditor(coll, id, kind) {
         : kind === 'init'
           ? {
               init: 1,
+              tbUnit: 'pct',
               side: '攻撃',
               name: '',
               muzin: 0,
@@ -358,6 +360,7 @@ function openEditor(coll, id, kind) {
             }
           : {
               init: 0,
+              tbUnit: 'pct',
               side: '攻撃',
               name: '',
               muzin: 0,
@@ -693,7 +696,7 @@ function skillNotes(d) {
   ];
   if (ini)
     notes.push(
-      `素${b}バフ〜総${b}バフは、このスキルを初期スキルに持つ武将に効く値です。素${b}バフ・総${b}バフは倍率で入れます(25%上昇なら1.25)。総${b}バフ係数だけは%のまま(4.5%なら4.5)。兵数加算は、同じ部隊の他の武将(対象を姫・剣豪にしたときはその武将だけ)の兵数に足します(空欄なら0。「自身の兵数も増やす」なら本人にも足す)。`,
+      `素${b}バフ〜総${b}バフは、このスキルを初期スキルに持つ武将に効く値です。素${b}バフはゲームの表記どおり倍率(3倍なら3)、総${b}バフと総${b}バフ係数は%(55%上昇なら55)で入れます。兵数加算は、同じ部隊の他の武将(対象を姫・剣豪にしたときはその武将だけ)の兵数に足します(空欄なら0。「自身の兵数も増やす」なら本人にも足す)。`,
       ef.stat &&
         (ef.self
           ? `素${b}バフは本人だけにかかります。`
@@ -776,7 +779,7 @@ function skillTrCols(d) {
             : []),
         ],
     stat: [['statBuff', `素${b}バフ(倍率)`]],
-    total: [['totalBuff', `総${b}バフ(倍率)`], ...(tbCoefOn(d) ? [['tbCoef', `総${b}バフ係数(%)`]] : [])],
+    total: [['totalBuff', `総${b}バフ(%)`], ...(tbCoefOn(d) ? [['tbCoef', `総${b}バフ係数(%)`]] : [])],
     troop: [['troopAdd', '兵数加算']],
     sadd: [['soldierAdd', `${saddLabel(d)}(コスト減1につき)`]],
     cut: cutByOf(d) === 'value' ? [['costCut', 'コスト減']] : [],
@@ -792,7 +795,7 @@ function splitCols(cols) {
     f === 'statBuff'
       ? `素${side}バフ`
       : f === 'totalBuff'
-        ? `総${side}バフ`
+        ? `総${side}バフ(%)`
         : f === 'tbCoef'
           ? `総${side}バフ係数(%)`
           : f === 'mulNormalCoef' || f === 'mulLimitCoef'
@@ -974,7 +977,8 @@ $('editor').addEventListener('change', e => {
     /* 初期スキルに切り替えたら、空の素攻・防バフ〜総攻・防バフに1を入れる */
     if (toFlag(d.init))
       d.trs.forEach(t => {
-        for (const [f] of SKILL_INIT) if (t[f] == null || t[f] === '') t[f] = 1;
+        for (const [f] of SKILL_INIT)
+          if (t[f] == null || t[f] === '') t[f] = f === 'totalBuff' && tbPct(d) ? 0 : 1;
       });
     renderEditor();
     return;
@@ -1166,10 +1170,14 @@ function skillEffectMissing(d) {
       if (!hasV(t[f]))
         return `TR${N(t.tr)}の「${l}」を入力してください(特殊効果にチェックを入れた項目は必須です)`;
   /* 素バフ・総バフは倍率(25%上昇なら1.25)。%のまま(10以上)入れると火力が何十倍にもなるので止める */
-  for (const t of trsOf(d))
-    for (const f of ['statBuff', 'totalBuff', 'statBuffD', 'totalBuffD'])
+  for (const t of trsOf(d)) {
+    for (const f of ['statBuff', 'statBuffD'])
       if (hasV(t[f]) && N(t[f]) >= 10)
-        return `TR${N(t.tr)}の素バフ・総バフが${N(t[f])}になっています。倍率で入れてください(例:25%上昇なら1.25、80%上昇なら1.8)`;
+        return `TR${N(t.tr)}の素バフが${N(t[f])}になっています。素バフは倍率で入れてください(例:3倍なら3)`;
+    for (const f of ['totalBuff', 'totalBuffD'])
+      if (hasV(t[f]) && N(t[f]) > 0 && N(t[f]) < 3)
+        return `TR${N(t.tr)}の総バフが${N(t[f])}になっています。総バフは%で入れてください(例:55%上昇なら55)`;
+  }
   return '';
 }
 function clean(coll, d) {

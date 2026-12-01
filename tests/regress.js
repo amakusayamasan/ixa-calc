@@ -26,7 +26,7 @@ const save=async()=>{await p.click('#edform button[type=submit]');await W(80);co
 const inits=[
  {n:'初L',eff:['stat'],v:{statBuff:3},lead:true,base:1450},
  {n:'初S',eff:['stat','mul'],self:true,v:{statBuff:2.5,mulNormal:2,mulLimit:1.5},base:900},
- {n:'初T',eff:['total','troop'],muz:1,tb:'muzin',v:{totalBuff:1.2,tbCoef:4.1,troopAdd:3000},base:800},
+ {n:'初T',eff:['total','troop'],muz:1,tb:'muzin',v:{totalBuff:20,tbCoef:4.1,troopAdd:3000},base:800},
  {n:'初M',eff:['mul'],muz:1,coefBy:'same',coefMax:true,v:{mulNormal:3,mulLimit:2},base:500,coef:[10,20,30,40,50,60]},
 ];
 out.msgs=[];

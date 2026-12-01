@@ -117,7 +117,7 @@ const legends = p => p.$$eval('.subbox legend', e => e.map(x => x.textContent));
     await p.fill('#f-dupMax', '2');
     ok('TR表の値の入れ忘れ', (await save()).startsWith('TR0の「'), true);
     for (const f of ['statBuff', 'mulNormal', 'mulLimit', 'mulNormalCoef', 'mulLimitCoef', 'totalBuff', 'tbCoef', 'troopAdd'])
-      await p.fill(`[data-t="0:${f}"]`, '1');
+      await p.fill(`[data-t="0:${f}"]`, f === 'totalBuff' ? '30' : '1');
     ok('保存できる', await save(), '保存しました');
     const d = await p.evaluate(() => {
       const d = [...M.skills.values()].find(x => x.name === 'UIテスト初期');
