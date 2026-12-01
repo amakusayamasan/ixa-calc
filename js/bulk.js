@@ -1,5 +1,5 @@
 // スキル一括追加・兵種一括選択(部隊計算画面):スキルを3つまで選んで、1人か全員の 追加スキル・追加スキル2・極限スキル にまとめて入れる
-// 使うファイル:core.js、skills.js、calc-view.js、master.js(調べ方:node tests/deps.js)
+// 使うファイル:core.js、skills.js、calc-view.js、master-list.js、master.js(調べ方:node tests/deps.js)
 /* 選んだ順に 通常1 → 通常2 → 極限。選んだスキルをもう一度タップすると外れる(ほかの枠はそのまま、空いた枠に次のタップが入る)。
    反映するときは、選んでいない枠は今のスキルのまま。TRは選択画面で選んだTR(そのTRがないスキルはいちばん大きいTR) */
 const BULK_SLOTS = [
