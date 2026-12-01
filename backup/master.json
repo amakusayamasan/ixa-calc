@@ -90,6 +90,21 @@
    "side": "攻撃",
    "troops": 5200
   },
+  "n10071_y6sq": {
+   "baseDef": 1280,
+   "baseStat": 1090,
+   "cost": 5,
+   "growth": 49,
+   "growthDef": 73,
+   "hime": 0,
+   "initName": "剛毅槍閃",
+   "kengou": 0,
+   "name": "前田利家",
+   "no": 10071,
+   "rarity": "天",
+   "side": "防御",
+   "troops": 5110
+  },
   "n10077_ny7o": {
    "baseDef": 1270,
    "baseStat": 1080,
@@ -4352,42 +4367,42 @@
      "base": 0,
      "coef": 0,
      "tbCoef": 4.5,
-     "totalBuff": 25,
+     "totalBuff": 1.25,
      "tr": 0
     },
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 5,
-     "totalBuff": 26,
+     "totalBuff": 1.26,
      "tr": 1
     },
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 5.5,
-     "totalBuff": 27,
+     "totalBuff": 1.27,
      "tr": 2
     },
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 6,
-     "totalBuff": 28,
+     "totalBuff": 1.28,
      "tr": 3
     },
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 6.5,
-     "totalBuff": 29,
+     "totalBuff": 1.29,
      "tr": 4
     },
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 7,
-     "totalBuff": 30,
+     "totalBuff": 1.3,
      "tr": 5
     }
    ],
@@ -4425,43 +4440,43 @@
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 55,
+     "totalBuff": 1.55,
      "tr": 0
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 58,
+     "totalBuff": 1.58,
      "tr": 1
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 62,
+     "totalBuff": 1.62,
      "tr": 2
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 67,
+     "totalBuff": 1.67,
      "tr": 3
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 73,
+     "totalBuff": 1.73,
      "tr": 4
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 80,
+     "totalBuff": 1.8,
      "tr": 5
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 84,
+     "totalBuff": 1.84,
      "tr": 6
     }
    ],
@@ -5120,6 +5135,87 @@
      "base": 100,
      "coef": 15.5,
      "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smx4g55zbho1o": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
+    "mul": true,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
+    "stat": false,
+    "tmax": false,
+    "total": false,
+    "troop": false
+   },
+   "init": 1,
+   "mulBy": "fixed",
+   "muzin": 0,
+   "name": "剛毅槍閃",
+   "noAdd": 1,
+   "noMimic": 1,
+   "side": "防御",
+   "tbBy": "fixed",
+   "trs": [
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 3.5,
+     "mulNormal": 1,
+     "tr": 0
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 3.6,
+     "mulNormal": 1,
+     "tr": 1
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 3.8,
+     "mulNormal": 1,
+     "tr": 2
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 4,
+     "mulNormal": 1,
+     "tr": 3
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 4.2,
+     "mulNormal": 1,
+     "tr": 4
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 4.5,
+     "mulNormal": 1,
+     "tr": 5
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 5,
+     "mulNormal": 1,
+     "tr": 6
     }
    ],
    "xskill": 0
