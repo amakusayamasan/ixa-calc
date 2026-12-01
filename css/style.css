@@ -1287,3 +1287,20 @@ tbody tr.editable:hover {
   flex-basis: 100%;
   margin: 0;
 }
+/* 前の形のスキルを保存し直す(管理者だけ) */
+.migrate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-weak);
+}
+.migrate p {
+  margin: 0;
+  flex-basis: 100%;
+}

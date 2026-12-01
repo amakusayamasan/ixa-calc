@@ -50,7 +50,7 @@ async function open(b, q = '', hash = '') {
     S('x', { name: 'Xの技', coefBy: 'x', xskill: 1, trs: [{ tr: 0, base: 0, coef: 700 }] });
     S('m', { name: '模倣の技', side: '攻撃・防御', mimic: 'self', trs: [{ tr: 0, mimicRate: 1.15 }] });
     S('d', { name: '防御技', side: '防御', trs: tr(() => ({ base: 0, coef: 20 })) });
-    S('old', { name: '古い重複', effs: { dup: true }, trs: [{ tr: 0, base: 1, coef: 0, dupMax: 2 }] });
+    S('old', { name: '古い重複', effs: { dup: true }, dupMax: 2, trs: [{ tr: 0, base: 1, coef: 0 }] });
     M.skills.set('i', { name: '初A', init: 1, noAdd: 1, side: '攻撃', coefBy: 'people', trs: tr(() => ({ base: 1000, coef: 0 })) });
     ['真田', '島津', '本多'].forEach((n, i) =>
       M.cards.set('c' + i, { no: 1000 + i, rarity: '天', side: '攻撃', name: n, initName: '初A', troops: 8000, baseStat: 5000, growth: 100 }),
@@ -78,7 +78,20 @@ const legends = p => p.$$eval('.subbox legend', e => e.map(x => x.textContent));
     await p.click('#guideClose');
     ok('手順が閉じる', await p.$eval('#guide', e => e.open), false);
     await p.click('[data-m=skills]');
-    ok('古い形式の知らせ', await p.$eval('#mlegacy', e => !e.hidden && e.textContent.includes('古い重複')), true);
+    /* 前の形のスキル(総バフが倍率など)を新しい形で保存し直す */
+    ok('保存し直すボタン', await p.$eval('#mmigrate', e => !e.hidden && !!e.querySelector('#migrateRun')), true);
+    await p.click('#migrateRun');
+    await p.waitForTimeout(200);
+    ok('保存し直したら消える', await p.evaluate(() => [...M.skills.values()].some(needsMigrate)), false);
+    ok('保存し直したら%の形', await p.evaluate(() => [...M.skills.values()].every(d => d.tbUnit === 'pct')), true);
+    /* テスト用の兵種はスタブのDBに入っていないので、書き込みで消えた分を戻す */
+    await p.evaluate(() =>
+      [
+        ['槍兵科', '武士'],
+        ['兵器兵科', '鉄砲足軽'],
+        ['兵器兵科', '焙烙火矢'],
+      ].forEach(([b, n], i) => M.soldiers.set('s' + i, { name: n, branch: b, atk: 30, def: 30, order: i })),
+    );
     await p.click('#maddInit');
     await p.waitForTimeout(100);
     ok('初期スキルは模倣できないが初期値', await p.inputValue('#f-noMimic'), '1');

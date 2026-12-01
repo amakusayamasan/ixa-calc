@@ -269,21 +269,24 @@ function muzinMul(sel, k) {
   return skillMuzin(s, sel.tr) > 0 ? muzinX() : 1;
 }
 /* 重複上限(スキルの特殊効果のチェック「重複上限」)の設定。部隊内でどれを外すかは unit.js */
-const dupOn = d =>
-  d?.effs?.dup != null ? !!d.effs.dup : hasV(d?.dupMax) || (d?.trs || []).some(t => hasV(t.dupMax));
-/* 古い形式(重複上限をTRごとに持っている)のスキル。開いて保存し直すと新しい形式になる */
-const legacyDup = d => dupOn(d) && !hasV(d?.dupMax) && (d?.trs || []).some(t => hasV(t.dupMax));
-/* 重複上限はスキル全体で1つ(TRに左右されない)。TRごとに持っていた古いデータは、いちばん大きい値を使う */
-const skillDupMax = d =>
-  hasV(d?.dupMax) ? N(d.dupMax) : Math.max(0, ...(d?.trs || []).map(t => N(t.dupMax)));
+const dupOn = d => (d?.effs?.dup != null ? !!d.effs.dup : hasV(d?.dupMax));
+/* 重複上限はスキル全体で1つ(TRに左右されない) */
+const skillDupMax = d => N(d?.dupMax);
 function dupLimit(d) {
   return dupOn(d) && skillDupMax(d) > 0 ? skillDupMax(d) : null;
 }
 
 /* ---------- 保存するときの形(画面から保存するとき) ---------- */
 /* スキル:種類(スキル/初期スキル)・模倣・特殊効果のチェックに合わせて、使う項目だけを残す */
+/* 前の形のまま保存されているスキル(総バフが倍率、姫のみが himeOnly、無尽がスキル全体で1つ)。
+   マスタ管理の「全スキルを新しい形で保存し直す」で揃える */
+const needsMigrate = d =>
+  !tbPct(d) || d?.himeOnly != null || (effsOf(d).muzin && !(d?.trs || []).some(t => hasV(t.muzin)));
 function normalizeSkill(d) {
   d = skillToPct(d);
+  /* 前の形:無尽をスキル全体で1つだけ持つスキルは、TRごとの無尽に入れて保存する */
+  if (effsOf(d).muzin && !(d.trs || []).some(t => hasV(t.muzin)))
+    d = { ...d, trs: (d.trs || []).map(t => ({ ...t, muzin: N(d.muzin) })) };
   return {
     init: toFlag(d.init),
     side: skillSide(d),
