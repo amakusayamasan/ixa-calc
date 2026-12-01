@@ -84,7 +84,7 @@ await p.click('[data-m=soldiers]');await p.locator('#mtable tbody tr').first().c
 // 防御部隊(Excel「柳生部隊」と同じ編成。期待値 2,935,090,108.339...)
 await p.evaluate(async()=>{const b=db.batch();const P=(c,id,d)=>putWithLog(b,'追加',c,id,d,null);
  const ini=(name,trs,ef)=>P('skills','I'+name,{name,init:1,side:'攻撃・防御',noAdd:1,coefBy:'people',muzin:0,xskill:0,noMimic:0,tbBy:'fixed',effs:{stat:false,mul:false,total:false,troop:false,self:false,leader:false,enemy:false,split:false,...ef},trs});
- ini('斎藤初',[{tr:5,base:0,coef:0,totalBuff:1.8}],{total:true});ini('尼子初',[{tr:2,base:0,coef:0,mulNormal:2,mulLimit:2.3}],{mul:true});
+ ini('斎藤初',[{tr:5,base:0,coef:0,totalBuff:80}],{total:true});ini('尼子初',[{tr:2,base:0,coef:0,mulNormal:2,mulLimit:2.3}],{mul:true});
  ini('長宗我部初',[{tr:5,base:990,coef:0,mulNormal:1,mulLimit:4.5}],{mul:true});ini('傑秀吉初',[{tr:0,base:550,coef:0}],{enemy:true});
  ini('攻防初',[{tr:0,base:1000,coef:0,statBuff:2,baseD:3000,statBuffD:1.5}],{stat:true,split:true});
  const card=(id,no,name,initName,troops,bd,gd,rar='天')=>P('cards',id,{no,name,initName,troops:troops-({'覇・天':2800,'傑':0}[rar]??2200),baseStat:1000,baseDef:bd,growth:0,growthDef:gd,rarity:rar,side:'攻撃・防御',cost:5,hime:0,kengou:0});

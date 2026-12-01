@@ -30,8 +30,8 @@ function cardTrs(c) {
       const e = modeTr(sk.d, e0),
         o = { tr: N(e.tr) };
       for (const [f] of SKILL_INIT) o[f] = hasV(e[f]) ? N(e[f]) : 1;
-      /* 総バフは%で登録(前の倍率の形も読む)。計算では倍率にする */
-      o.totalBuff = tbMult(sk.d, e.totalBuff);
+      /* 総バフは%で登録。計算では倍率にする */
+      o.totalBuff = tbMult(e.totalBuff);
       if (hasV(e.troopAdd)) o.troopAdd = N(e.troopAdd);
       {
         const ef = sk.d.effs || {};

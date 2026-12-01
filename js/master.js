@@ -29,17 +29,13 @@ function openEditor(coll, id, kind) {
       id,
       data: d
         ? {
-            /* 総バフは%で開く(前の倍率の形なら%に直す) */
-            ...skillToPct(d),
+            ...d,
             side: skillSide(d),
             init: isInitSkill(d) ? 1 : 0,
             muzin: N(d.muzin),
             /* 重複上限はスキル全体で1つ */
             ...(dupOn(d) ? { dupMax: skillDupMax(d) || 2 } : {}),
-            /* TRごとの無尽がない古いスキルは、スキル全体の無尽をTR表に入れて開く */
-            trs: (skillToPct(d).trs || []).map(t =>
-              effsOf(d).muzin && !hasV(t.muzin) ? { ...t, muzin: skillMuzin(d, t.tr) } : t,
-            ),
+            trs: d.trs || [],
             xskill: toFlag(d.xskill),
             noAdd: toFlag(d.noAdd),
             coefBy: coefByOf(d),
@@ -47,7 +43,6 @@ function openEditor(coll, id, kind) {
         : kind === 'init'
           ? {
               init: 1,
-              tbUnit: 'pct',
               side: '攻撃',
               name: '',
               muzin: 0,
@@ -61,7 +56,6 @@ function openEditor(coll, id, kind) {
             }
           : {
               init: 0,
-              tbUnit: 'pct',
               side: '攻撃',
               name: '',
               muzin: 0,
@@ -346,8 +340,7 @@ $('editor').addEventListener('change', e => {
     /* 初期スキルに切り替えたら、空の素攻・防バフ〜総攻・防バフに1を入れる */
     if (toFlag(d.init))
       d.trs.forEach(t => {
-        for (const [f] of SKILL_INIT)
-          if (t[f] == null || t[f] === '') t[f] = f === 'totalBuff' && tbPct(d) ? 0 : 1;
+        for (const [f] of SKILL_INIT) if (t[f] == null || t[f] === '') t[f] = f === 'totalBuff' ? 0 : 1;
       });
     renderEditor();
     return;

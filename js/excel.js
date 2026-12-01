@@ -256,10 +256,8 @@ async function downloadXlsx(withData) {
     : [];
   const skills = [];
   if (withData)
-    for (const [, d0] of [...M.skills].sort(byName)) {
-      /* 総バフは%で出す(前の倍率の形のスキルも%に直す) */
-      const d = skillToPct(d0),
-        ini = isInitSkill(d),
+    for (const [, d] of [...M.skills].sort(byName)) {
+      const ini = isInitSkill(d),
         tb = ini && tbCoefOn(d);
       for (const t of trsOf(d))
         skills.push([
@@ -396,7 +394,7 @@ function headerOf(rows) {
 /* 登録済みのスキルの、同じTRの値 */
 const oldSkillTr = (name, tr) => {
   const old = M.skills.get(findId(M.skills, d => d.name === name) || '');
-  return old && trEntry(skillToPct(old), tr);
+  return old && trEntry(old, tr);
 };
 function planFrom(XLSX, wb) {
   const warn = [],
@@ -683,7 +681,6 @@ function readSkillTr(n, row, ix) {
 /* シートに無かった項目は登録済みの値を使い、種類に合わない値を消す */
 function finishSkill(s, old) {
   s.trs = trsOf(s);
-  s.tbUnit = 'pct';
   /* 無尽などの列が無いシートなら、登録済みのTRごとの値を残す */
   for (const [k] of EXTRA_EFFS)
     if (!s.trs.some(t => hasV(t[k])) && old)
@@ -730,7 +727,7 @@ function finishSkill(s, old) {
   if (s.tbSoldiers == null && old && old.tbSoldiers) s.tbSoldiers = old.tbSoldiers;
   if (s.tbOwn == null && old && old.tbOwn != null) s.tbOwn = old.tbOwn;
   if (s.troopTo == null && old && old.troopTo) s.troopTo = old.troopTo;
-  for (const f of ['cutBy', 'saddBranches', 'saddSoldiers', 'saddOwn', 'onlyTo', 'himeOnly'])
+  for (const f of ['cutBy', 'saddBranches', 'saddSoldiers', 'saddOwn', 'onlyTo'])
     if (s[f] == null && old && old[f] != null) s[f] = old[f];
   for (const f of ['coefSelf', 'coefBranches', 'coefSoldiers', 'coefOwn'])
     if (s[f] == null && old && old[f] != null) s[f] = old[f];

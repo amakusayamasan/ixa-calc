@@ -78,20 +78,6 @@ const legends = p => p.$$eval('.subbox legend', e => e.map(x => x.textContent));
     await p.click('#guideClose');
     ok('手順が閉じる', await p.$eval('#guide', e => e.open), false);
     await p.click('[data-m=skills]');
-    /* 前の形のスキル(総バフが倍率など)を新しい形で保存し直す */
-    ok('保存し直すボタン', await p.$eval('#mmigrate', e => !e.hidden && !!e.querySelector('#migrateRun')), true);
-    await p.click('#migrateRun');
-    await p.waitForTimeout(200);
-    ok('保存し直したら消える', await p.evaluate(() => [...M.skills.values()].some(needsMigrate)), false);
-    ok('保存し直したら%の形', await p.evaluate(() => [...M.skills.values()].every(d => d.tbUnit === 'pct')), true);
-    /* テスト用の兵種はスタブのDBに入っていないので、書き込みで消えた分を戻す */
-    await p.evaluate(() =>
-      [
-        ['槍兵科', '武士'],
-        ['兵器兵科', '鉄砲足軽'],
-        ['兵器兵科', '焙烙火矢'],
-      ].forEach(([b, n], i) => M.soldiers.set('s' + i, { name: n, branch: b, atk: 30, def: 30, order: i })),
-    );
     await p.click('#maddInit');
     await p.waitForTimeout(100);
     ok('初期スキルは模倣できないが初期値', await p.inputValue('#f-noMimic'), '1');

@@ -1,5 +1,5 @@
-// マスタ管理画面の一覧(絞り込み・並べ替え・列・前の形のスキルの保存し直し)
-// 使うファイル:core.js、fields.js、skills.js、cards.js、admin.js(調べ方:node tests/deps.js)
+// マスタ管理画面の一覧(絞り込み・並べ替え・列)
+// 使うファイル:core.js、fields.js、skills.js、cards.js(調べ方:node tests/deps.js)
 /* ---------- マスタ一覧の絞り込みと並べ替え ----------
    絞り込みは1段ずつボタンの行で出す。tabs はその段を出すタブ。'' はすべて。
    件数は、その段以外の絞り込み(と名前の絞り込み)をかけた中での数 */
@@ -250,7 +250,6 @@ function renderMaster() {
         `<span id="peopleMsg" class="msg${cfgMsg ? ' ' + cfgMsg.cls : ''}">${esc(cfgMsg?.text || '')}</span>`
       : `<div class="pgrp"><span class="label">人数</span><b class="num">${fmt(N(config.people))}</b><span class="note">${PEOPLE_FORMULA}</span></div>` +
         `<div class="pgrp"><span class="label">敵武将の平均コスト</span><b class="num">${fmt(N(config.avgCost), 2)}</b><span class="note">${COST_FORMULA}</span></div>`;
-  renderMigrate();
   const q = $('msearch').value.trim();
   const ed = isOwner ? 'editable' : '';
   const named = [...M[mtab]].filter(([, d]) => !q || String(d.name).includes(q));
@@ -292,36 +291,3 @@ function renderMaster() {
   const html = `<thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
   $('mtable').innerHTML = html;
 }
-
-/* ---------- 前の形のスキルを新しい形で保存し直す(管理者だけ。1回押せば出なくなる) ---------- */
-function renderMigrate() {
-  const box = $('mmigrate'),
-    old = isOwner && mtab === 'skills' ? [...M.skills].filter(([, d]) => needsMigrate(d)) : [];
-  box.hidden = !old.length;
-  if (!old.length) return (box.innerHTML = '');
-  box.innerHTML = `<p>前の形のまま保存されているスキルが${old.length}件あります(総バフが倍率など)。計算はそのままでも正しいですが、新しい形に揃えると管理しやすくなります。計算結果は変わりません。</p>
-    ${button(`全スキルを新しい形で保存し直す(${old.length}件)`, 'id="migrateRun"', 'btn small')}<span id="migrateMsg" class="msg"></span>`;
-}
-$('mmigrate').addEventListener('click', async e => {
-  if (e.target.id !== 'migrateRun' || needName()) return;
-  const b = e.target,
-    m = $('migrateMsg'),
-    old = [...M.skills].filter(([, d]) => needsMigrate(d));
-  b.disabled = true;
-  m.className = 'msg';
-  m.textContent = '保存しています…';
-  try {
-    /* 1回の書き込みは500件まで(1件につき本体と変更履歴の2つ)なので、200件ずつ */
-    for (let k = 0; k < old.length; k += 200) {
-      const batch = db.batch();
-      for (const [id, d] of old.slice(k, k + 200))
-        putWithLog(batch, '形式の更新', 'skills', id, normalizeSkill(d));
-      await batch.commit();
-    }
-    m.textContent = `${old.length}件を新しい形で保存しました`;
-  } catch (er) {
-    b.disabled = false;
-    m.className = 'msg err';
-    m.textContent = '保存できませんでした(' + logErr(er) + ')';
-  }
-});

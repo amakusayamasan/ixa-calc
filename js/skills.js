@@ -58,11 +58,10 @@ const mulCounts = d => !['fixed', 'initlv', 'hime4'].includes(mulByOf(d));
 /* 部隊内の姫が4人のときだけ倍枠極限が効く(通常は倍枠通常のまま) */
 const mulHime4 = d => mulByOf(d) === 'hime4';
 /* スキル上昇率を姫の武将の素攻にだけ掛ける */
-/* 効果の対象:スキル上昇率を掛ける武将(姫・剣豪・覇だけにもできる)。前の形の himeOnly: 1 は姫 */
+/* 効果の対象:スキル上昇率を掛ける武将(姫・剣豪・覇だけにもできる) */
 const ONLY_TO = { all: '部隊全員', hime: '姫の武将だけ', kengou: '剣豪の武将だけ', ha: '覇の武将だけ' };
 const ONLY_SHORT = { hime: '姫', kengou: '剣豪', ha: '覇' };
-const onlyToOf = d =>
-  d?.onlyTo && ONLY_TO[d.onlyTo] ? d.onlyTo : toFlag(d?.himeOnly) === 1 ? 'hime' : 'all';
+const onlyToOf = d => (d?.onlyTo && ONLY_TO[d.onlyTo] ? d.onlyTo : 'all');
 /* 武将がその対象に当てはまるか(姫・剣豪は武将マスタのチェック、覇はレアリティ「覇・天」) */
 const cardIsOnly = (c, to) =>
   to === 'hime'
@@ -120,26 +119,11 @@ const SPLIT_FIELDS = [
   'mulLimitCoef',
 ];
 /* ---------- 総バフの単位 ----------
-   総バフはゲームの表記どおり%で入れる(55%上昇なら55)。素バフは倍率(3倍なら3)のまま。
-   前は総バフも倍率(1.55)で入れていたので、tbUnit が 'pct' でないスキルは倍率として読み、%に直して扱う */
-const TB_FIELDS = ['totalBuff', 'totalBuffD'];
-const tbPct = d => d?.tbUnit === 'pct';
+   総バフはゲームの表記どおり%で入れる(55%上昇なら55)。素バフは倍率(3倍なら3)のまま */
+/* 前に出力したExcel(総バフが倍率の列)を読むときだけ使う:1.55 → 55 */
 const multToPct = v => Math.round((N(v) - 1) * 100 * 10000) / 10000;
-/* スキルを総バフ%の形にしたコピー(すでに%ならそのまま) */
-function skillToPct(d) {
-  if (!d || tbPct(d)) return d;
-  return {
-    ...d,
-    tbUnit: 'pct',
-    trs: (d.trs || []).map(t => {
-      const o = { ...t };
-      for (const f of TB_FIELDS) if (hasV(o[f])) o[f] = multToPct(o[f]);
-      return o;
-    }),
-  };
-}
-/* 計算に使う総バフの倍率(%なら 1 + %/100) */
-const tbMult = (d, v) => (!hasV(v) ? 1 : tbPct(d) ? 1 + N(v) / 100 : N(v));
+/* 計算に使う総バフの倍率(1 + %/100) */
+const tbMult = v => (hasV(v) ? 1 + N(v) / 100 : 1);
 function modeTr(d, t) {
   if (!t || mode !== 'def' || !splitOn(d)) return t;
   const o = { ...t };
@@ -176,7 +160,7 @@ const derivedEffs = d => {
     speed: has('speed'),
     stat: ne1('statBuff'),
     mul: ne1('mulNormal') || ne1('mulLimit') || mulCounts(d) || mulInitLv(d),
-    total: (tbPct(d) ? tr.some(t => N(t.totalBuff) !== 0) : ne1('totalBuff')) || tbCoefOn(d),
+    total: tr.some(t => N(t.totalBuff) !== 0) || tbCoefOn(d),
     troop: tr.some(t => N(t.troopAdd) !== 0),
     cut: has('costCut'),
     tmax: false,
@@ -191,7 +175,6 @@ const derivedEffs = d => {
 function skillMuzin(d, tr) {
   if (!d || !effsOf(d).muzin) return 0;
   const trs = d.trs || [];
-  if (!trs.some(t => hasV(t.muzin))) return N(d.muzin);
   if (tr == null) return Math.max(0, ...trs.map(t => N(t.muzin)));
   return N(trEntry(d, tr)?.muzin);
 }
@@ -278,15 +261,7 @@ function dupLimit(d) {
 
 /* ---------- 保存するときの形(画面から保存するとき) ---------- */
 /* スキル:種類(スキル/初期スキル)・模倣・特殊効果のチェックに合わせて、使う項目だけを残す */
-/* 前の形のまま保存されているスキル(総バフが倍率、姫のみが himeOnly、無尽がスキル全体で1つ)。
-   マスタ管理の「全スキルを新しい形で保存し直す」で揃える */
-const needsMigrate = d =>
-  !tbPct(d) || d?.himeOnly != null || (effsOf(d).muzin && !(d?.trs || []).some(t => hasV(t.muzin)));
 function normalizeSkill(d) {
-  d = skillToPct(d);
-  /* 前の形:無尽をスキル全体で1つだけ持つスキルは、TRごとの無尽に入れて保存する */
-  if (effsOf(d).muzin && !(d.trs || []).some(t => hasV(t.muzin)))
-    d = { ...d, trs: (d.trs || []).map(t => ({ ...t, muzin: N(d.muzin) })) };
   return {
     init: toFlag(d.init),
     side: skillSide(d),
@@ -294,7 +269,6 @@ function normalizeSkill(d) {
     ...(!toFlag(d.init) && isMimic(d) ? { mimic: mimicOf(d) } : {}),
     ...(toFlag(d.init) ? { noMimic: toFlag(d.noMimic) } : {}),
     name: String(d.name).trim(),
-    tbUnit: 'pct',
     muzin: effsOf(d).muzin ? Math.max(0, ...d.trs.map(t => N(t.muzin))) : 0,
     xskill: toFlag(d.init) ? 0 : toFlag(d.xskill),
     noAdd: toFlag(d.noAdd),
