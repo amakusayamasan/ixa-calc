@@ -691,9 +691,23 @@
  },
  "skills": {
   "s000": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
+   "muzin": 0,
    "name": "天地超克",
+   "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -725,12 +739,27 @@
      "coef": 13.5,
      "tr": 5
     }
-   ]
+   ],
+   "xskill": 0
   },
   "s001": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
+   "muzin": 0,
    "name": "万物神勇",
+   "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -762,12 +791,27 @@
      "coef": 12,
      "tr": 5
     }
-   ]
+   ],
+   "xskill": 0
   },
   "s002": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
+   "muzin": 0,
    "name": "勇冠三軍",
+   "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 50,
@@ -799,100 +843,161 @@
      "coef": 15,
      "tr": 5
     }
-   ]
+   ],
+   "xskill": 0
   },
   "smwero9x3uj4e": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": true,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "muzin": 1,
    "name": "焼尽神無",
+   "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
      "coef": 6.9,
+     "muzin": 1,
      "tr": 0
     },
     {
      "base": 0,
      "coef": 7.3,
+     "muzin": 1,
      "tr": 1
     },
     {
      "base": 0,
      "coef": 7.9,
+     "muzin": 1,
      "tr": 2
     },
     {
      "base": 0,
      "coef": 8.8,
+     "muzin": 1,
      "tr": 3
     },
     {
      "base": 0,
      "coef": 10,
+     "muzin": 1,
      "tr": 4
     },
     {
      "base": 0,
      "coef": 12,
+     "muzin": 1,
      "tr": 5
     }
-   ]
+   ],
+   "xskill": 0
   },
   "smwerrhlc0xow": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": true,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "muzin": 1,
    "name": "終焉焦土",
+   "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
      "coef": 9.6,
+     "muzin": 1,
      "tr": 0
     },
     {
      "base": 0,
      "coef": 10,
+     "muzin": 1,
      "tr": 1
     },
     {
      "base": 0,
      "coef": 10.5,
+     "muzin": 1,
      "tr": 2
     },
     {
      "base": 0,
      "coef": 11.1,
+     "muzin": 1,
      "tr": 3
     },
     {
      "base": 0,
      "coef": 11.7,
+     "muzin": 1,
      "tr": 4
     },
     {
      "base": 0,
      "coef": 12.5,
+     "muzin": 1,
      "tr": 5
     }
-   ]
+   ],
+   "xskill": 0
   },
   "smwew7jd8pckj": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
+    "mul": true,
+    "muzin": true,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
+    "stat": false,
+    "tmax": false,
+    "total": false,
+    "troop": false
+   },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 1,
    "name": "壬生ノ狼牙",
    "noAdd": 1,
+   "noMimic": 0,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 500,
      "coef": 0,
      "mulLimit": 1,
      "mulNormal": 2.5,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 0
     },
     {
@@ -900,8 +1005,7 @@
      "coef": 0,
      "mulLimit": 1,
      "mulNormal": 2.6,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 1
     },
     {
@@ -909,8 +1013,7 @@
      "coef": 0,
      "mulLimit": 1,
      "mulNormal": 2.7,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 2
     },
     {
@@ -918,8 +1021,7 @@
      "coef": 0,
      "mulLimit": 1,
      "mulNormal": 2.8,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 3
     },
     {
@@ -927,8 +1029,7 @@
      "coef": 0,
      "mulLimit": 1,
      "mulNormal": 2.9,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 4
     },
     {
@@ -936,8 +1037,7 @@
      "coef": 0,
      "mulLimit": 1,
      "mulNormal": 3,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 5
     }
    ],
@@ -946,18 +1046,32 @@
   "smwew7rm9lq03": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": true,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "炎統極刃",
    "noAdd": 1,
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 770,
@@ -1007,59 +1121,73 @@
   "smwew7twfe9r6": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": false,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": true,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "雄飛新世",
    "noAdd": 1,
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.3,
+     "totalBuff": 30,
      "tr": 0
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.31,
+     "totalBuff": 31,
      "tr": 1
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.33,
+     "totalBuff": 33,
      "tr": 2
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.35,
+     "totalBuff": 35,
      "tr": 3
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.37,
+     "totalBuff": 37,
      "tr": 4
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.4,
+     "totalBuff": 40,
      "tr": 5
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.5,
+     "totalBuff": 50,
      "tr": 6
     }
    ],
@@ -1068,18 +1196,32 @@
   "smwew7zm1pedz": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": false,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "天魔絶界",
    "noAdd": 1,
    "noMimic": 1,
    "side": "攻撃・防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 666,
@@ -1091,20 +1233,40 @@
   },
   "smwew8a3ty1pg": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
+    "mul": true,
+    "muzin": true,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
+    "stat": false,
+    "tmax": false,
+    "total": false,
+    "troop": false
+   },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 1,
    "name": "智絶千算",
    "noAdd": 1,
+   "noMimic": 0,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 680,
      "coef": 0,
      "mulLimit": 3.5,
      "mulNormal": 1,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 0
     },
     {
@@ -1112,8 +1274,7 @@
      "coef": 0,
      "mulLimit": 3.5,
      "mulNormal": 1,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 1
     },
     {
@@ -1121,8 +1282,7 @@
      "coef": 0,
      "mulLimit": 3.5,
      "mulNormal": 1,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 2
     },
     {
@@ -1130,8 +1290,7 @@
      "coef": 0,
      "mulLimit": 3.5,
      "mulNormal": 1,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 3
     },
     {
@@ -1139,8 +1298,7 @@
      "coef": 0,
      "mulLimit": 3.5,
      "mulNormal": 1,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 4
     },
     {
@@ -1148,8 +1306,7 @@
      "coef": 0,
      "mulLimit": 3.5,
      "mulNormal": 1,
-     "statBuff": 1,
-     "totalBuff": 1,
+     "muzin": 1,
      "tr": 5
     }
    ],
@@ -1158,18 +1315,32 @@
   "smwew8ksfzrhz": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": false,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "神威蓋世",
    "noAdd": 1,
    "noMimic": 1,
    "side": "攻撃・防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 500,
@@ -1207,6 +1378,7 @@
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 700,
@@ -1256,47 +1428,67 @@
   "smwew8ovo4klj": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": false,
+    "muzin": true,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 1,
    "name": "幻王ノ采配",
    "noAdd": 1,
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 360,
      "coef": 0,
+     "muzin": 1,
      "tr": 0
     },
     {
      "base": 400,
      "coef": 0,
+     "muzin": 1,
      "tr": 1
     },
     {
      "base": 475,
      "coef": 0,
+     "muzin": 1,
      "tr": 2
     },
     {
      "base": 585,
      "coef": 0,
+     "muzin": 1,
      "tr": 3
     },
     {
      "base": 730,
      "coef": 0,
+     "muzin": 1,
      "tr": 4
     },
     {
      "base": 920,
      "coef": 0,
+     "muzin": 1,
      "tr": 5
     }
    ],
@@ -1305,18 +1497,32 @@
   "smwew8rdk58up": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": false,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "覇軍 悉国平定",
    "noAdd": 1,
    "noMimic": 1,
    "side": "攻撃・防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 550,
@@ -1328,81 +1534,88 @@
   },
   "smwey59mrwukb": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
+    "mul": false,
+    "muzin": true,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
+    "stat": false,
+    "tmax": false,
+    "total": true,
+    "troop": false
+   },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 2,
    "name": "天導仁翼",
    "noAdd": 1,
+   "noMimic": 0,
    "side": "攻撃",
    "tbBy": "muzin",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
      "coef": 0,
-     "mulLimit": 1,
-     "mulNormal": 1,
-     "statBuff": 1,
+     "muzin": 2,
      "tbCoef": 4,
-     "totalBuff": 1,
+     "totalBuff": 0,
      "tr": 0
     },
     {
      "base": 0,
      "coef": 0,
-     "mulLimit": 1,
-     "mulNormal": 1,
-     "statBuff": 1,
+     "muzin": 2,
      "tbCoef": 4.1,
-     "totalBuff": 1,
+     "totalBuff": 0,
      "tr": 1
     },
     {
      "base": 0,
      "coef": 0,
-     "mulLimit": 1,
-     "mulNormal": 1,
-     "statBuff": 1,
+     "muzin": 2,
      "tbCoef": 4.3,
-     "totalBuff": 1,
+     "totalBuff": 0,
      "tr": 2
     },
     {
      "base": 0,
      "coef": 0,
-     "mulLimit": 1,
-     "mulNormal": 1,
-     "statBuff": 1,
+     "muzin": 2,
      "tbCoef": 4.5,
-     "totalBuff": 1,
+     "totalBuff": 0,
      "tr": 3
     },
     {
      "base": 0,
      "coef": 0,
-     "mulLimit": 1,
-     "mulNormal": 1,
-     "statBuff": 1,
+     "muzin": 2,
      "tbCoef": 4.7,
-     "totalBuff": 1,
+     "totalBuff": 0,
      "tr": 4
     },
     {
      "base": 0,
      "coef": 0,
-     "mulLimit": 1,
-     "mulNormal": 1,
-     "statBuff": 1,
+     "muzin": 2,
      "tbCoef": 5,
-     "totalBuff": 1,
+     "totalBuff": 0,
      "tr": 5
     },
     {
      "base": 0,
      "coef": 0,
-     "mulLimit": 1,
-     "mulNormal": 1,
-     "statBuff": 1,
+     "muzin": 2,
      "tbCoef": 6.3,
-     "totalBuff": 1,
+     "totalBuff": 0,
      "tr": 6
     }
    ],
@@ -1411,18 +1624,35 @@
   "smwezubfmqcdg": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": false,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": true
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "獅子ノ炯眼",
    "noAdd": 1,
    "noMimic": 1,
    "side": "攻撃・防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
+   "troopTo": [
+    "all"
+   ],
    "trs": [
     {
      "base": 720,
@@ -1436,18 +1666,35 @@
   "smwf0f6rn813u": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": false,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": true
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "神母五鈷戟",
    "noAdd": 1,
    "noMimic": 1,
    "side": "攻撃・防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
+   "troopTo": [
+    "all"
+   ],
    "trs": [
     {
      "base": 550,
@@ -1461,18 +1708,35 @@
   "smwf0kba8ncj0": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": false,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": true
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "覇界胎動",
    "noAdd": 1,
    "noMimic": 1,
    "side": "攻撃・防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
+   "troopTo": [
+    "all"
+   ],
    "trs": [
     {
      "base": 800,
@@ -1521,12 +1785,23 @@
   },
   "smwf2mj9dv7t4": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "神屋楯比売命",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1539,12 +1814,23 @@
   },
   "smwf3k23j8zzd": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "八重言代主神",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1557,12 +1843,23 @@
   },
   "smwf3kqkd7bi6": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "高津姫神",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1575,12 +1872,23 @@
   },
   "smwf3l7omdvz9": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "写心伝意",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1593,12 +1901,23 @@
   },
   "smwf3ljsrgno7": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "盗賊のあかし",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1611,12 +1930,23 @@
   },
   "smwf3lxfigoul": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "ためる",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1629,12 +1959,23 @@
   },
   "smwf3m9eynd3f": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "四至ノ神域",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1647,12 +1988,23 @@
   },
   "smwf3mhyh5ag8": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "天宇受売命",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1665,12 +2017,23 @@
   },
   "smwf3ryxib7tt": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "経津主神ノ剣",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1683,12 +2046,23 @@
   },
   "smwf3swh6mixn": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "至天ノ御剣",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1701,12 +2075,23 @@
   },
   "smwf3t7qvsxfc": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "self",
    "muzin": 0,
    "name": "虚空ノ導",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1719,12 +2104,23 @@
   },
   "smwf3usjx38ez": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "遁世影武者",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1737,12 +2133,23 @@
   },
   "smwf3v0cvc9ij": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "風狂幻術",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1755,12 +2162,23 @@
   },
   "smwf3vao115gn": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "宿木",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1773,12 +2191,23 @@
   },
   "smwf3vjvvlxxq": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "転歌",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1791,12 +2220,23 @@
   },
   "smwf3vtc5g3qw": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "木遁封魔",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1809,12 +2249,23 @@
   },
   "smwf3w1nerykm": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "入来神舞",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1827,12 +2278,23 @@
   },
   "smwf3wawv9zat": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "呪法死界",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1845,12 +2307,23 @@
   },
   "smwf3witt340w": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "九字ノ呪法",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1863,12 +2336,23 @@
   },
   "smwf3wrkt77y8": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "盛興弓箭",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1881,12 +2365,23 @@
   },
   "smwf3x1uje48l": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "千貌変化",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1899,12 +2394,23 @@
   },
   "smwf3xatilycr": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "滅塞忍法",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1917,12 +2423,23 @@
   },
   "smwf3xkp4n081": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "火城華憐",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1935,12 +2452,23 @@
   },
   "smwf3xtv6crn8": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "摩利支天ノ法",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1953,12 +2481,23 @@
   },
   "smwf3y70u9jcf": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "八幡神ノ威光",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1971,12 +2510,23 @@
   },
   "smwf3yh8hrirh": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "明神ノ鈴音",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -1989,12 +2539,23 @@
   },
   "smwf3yry5l0io": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "封法大十字",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2007,12 +2568,23 @@
   },
   "smwf409xbw2n4": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "弄鞠転廻",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 1100,
@@ -2055,12 +2627,23 @@
   },
   "smwf40xa9n9f2": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "幻像鏡花",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2073,12 +2656,23 @@
   },
   "smwf41avdh68v": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "思金神ノ深謀",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2091,12 +2685,23 @@
   },
   "smwf41osishda": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "古今虚実ノ法",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2109,12 +2714,23 @@
   },
   "smwf41yqhpj2q": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "舞蝶朧月",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2127,12 +2743,23 @@
   },
   "smwf428a64btk": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "虚実ノ理合",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2145,12 +2772,23 @@
   },
   "smwf42tark6h6": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "傾国ノ艶姫",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2163,12 +2801,23 @@
   },
   "smwf433uhw9d4": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "黒飛燕剣",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2181,12 +2830,23 @@
   },
   "smwf43b8anlmh": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "乱世ノ歸人",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2199,12 +2859,23 @@
   },
   "smwf43j9gejuk": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "たべる",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2217,12 +2888,23 @@
   },
   "smwf43r399t36": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "潔花咲然",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2235,12 +2917,23 @@
   },
   "smwf446pf7p65": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "刹那無影",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2253,12 +2946,23 @@
   },
   "smwf44hbi6zey": {
    "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "mimic": "leader",
    "muzin": 0,
    "name": "瞬刻無影",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2272,18 +2976,32 @@
   "smwf4acvh6tfw": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": false,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "天弦ノ威軍",
    "noAdd": 0,
    "noMimic": 0,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 3000,
@@ -2325,11 +3043,22 @@
   },
   "smwfix7qhmtrx": {
    "coefBy": "x",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "muzin": 0,
    "name": "火焔武闘",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2341,11 +3070,22 @@
   },
   "smwfizdajs3df": {
    "coefBy": "x",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "muzin": 0,
    "name": "黎天烈光",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2357,11 +3097,22 @@
   },
   "smwfj11i16xa6": {
    "coefBy": "x",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
    "init": 0,
    "muzin": 0,
    "name": "天穿奏覇",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2374,6 +3125,7 @@
   "smwfm5g1ged4z": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": true,
@@ -2381,10 +3133,12 @@
     "leader": false,
     "mul": false,
     "muzin": false,
+    "sadd": false,
     "self": true,
     "speed": false,
     "split": false,
     "stat": true,
+    "tmax": false,
     "total": false,
     "troop": false
    },
@@ -2396,6 +3150,7 @@
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 2500,
@@ -2445,18 +3200,32 @@
   "smwfmfnzyykgt": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
     "mul": true,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "覇界ノ天虎",
    "noAdd": 1,
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 1000,
@@ -2513,6 +3282,7 @@
   "smwfo1760zyc3": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -2520,20 +3290,24 @@
     "leader": true,
     "mul": false,
     "muzin": false,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": true,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "無刀夢幻",
    "noAdd": 1,
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 720,
@@ -2583,6 +3357,7 @@
   "smwfprp8ymffc": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -2590,20 +3365,24 @@
     "leader": false,
     "mul": true,
     "muzin": false,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "蓋方軍慮",
    "noAdd": 1,
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 510,
@@ -2660,17 +3439,21 @@
   "smwfxtddtrqbc": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": true,
     "muzin": false,
-    "speed": false
+    "speed": false,
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "権謀術数射陣",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 520,
@@ -2684,17 +3467,21 @@
   "smwfxvgt0pwho": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": true,
-    "speed": false
+    "speed": false,
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 1,
    "name": "岳王ノ加護",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2738,17 +3525,21 @@
   "smwfxwyx65569": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": true,
-    "speed": false
+    "speed": false,
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 1,
    "name": "豊恩銘魂",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2792,17 +3583,21 @@
   "smwfxyf2h5tys": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
-    "speed": false
+    "speed": false,
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "虚松籟",
    "noAdd": 0,
    "side": "攻撃・防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 250,
@@ -2815,18 +3610,21 @@
   "smwfy2az7esa6": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
     "speed": false,
-    "split": false
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "月煌侵蝕",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2864,17 +3662,21 @@
   "smwfy3rqnm4z3": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": true,
     "muzin": false,
-    "speed": false
+    "speed": false,
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "従魔絶神",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -2918,17 +3720,21 @@
   "smwfy6f6m7woz": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
-    "speed": false
+    "speed": false,
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "梵天浄界",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 50,
@@ -2966,17 +3772,21 @@
   "smwfy8zws3pof": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
-    "speed": false
+    "speed": false,
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "聖剣深鏡",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3014,17 +3824,21 @@
   "smwfyb3hc2q1h": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": true,
     "muzin": false,
-    "speed": false
+    "speed": false,
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "永世ノ天隻",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3068,6 +3882,7 @@
   "smwg5090nusvw": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -3075,20 +3890,24 @@
     "leader": false,
     "mul": false,
     "muzin": false,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": true,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "天膂ノ闘士",
    "noAdd": 1,
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 430,
@@ -3132,6 +3951,7 @@
   "smwg54h2xd1ix": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -3139,20 +3959,24 @@
     "leader": false,
     "mul": true,
     "muzin": false,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
    "init": 1,
+   "mulBy": "fixed",
    "muzin": 0,
    "name": "牙突",
    "noAdd": 1,
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3202,18 +4026,21 @@
   "smwg5ayc0usrp": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
     "speed": false,
-    "split": false
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "虚妄ノ神蛇",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3251,18 +4078,21 @@
   "smwgcpenb1j50": {
    "coefBy": "cost",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
     "speed": false,
-    "split": false
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "虎伐閃衝",
    "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3300,18 +4130,21 @@
   "smwgcy339mxlf": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
     "speed": false,
-    "split": false
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "百万石ノ慈雨",
    "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3349,18 +4182,21 @@
   "smwgd1nj7vlf7": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
     "speed": false,
-    "split": false
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "飛龍衝天",
    "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 200,
@@ -3398,6 +4234,7 @@
   "smwgdhfmezh25": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -3405,10 +4242,12 @@
     "leader": false,
     "mul": false,
     "muzin": false,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
@@ -3420,6 +4259,7 @@
    "noMimic": 0,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3457,18 +4297,21 @@
   "smwgejvx8qszp": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
     "speed": false,
-    "split": false
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "魔導禁鎖",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3506,18 +4349,21 @@
   "smwgelbzkaa01": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
     "speed": false,
-    "split": false
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "不制于天地人",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3555,18 +4401,21 @@
   "smwgem89a8nk6": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "fukutsu": false,
     "hisho": false,
     "muzin": false,
     "speed": false,
-    "split": false
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "乾亨ノ深謀",
    "noAdd": 0,
    "side": "防御",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3604,6 +4453,7 @@
   "smwgvzsse1bc2": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -3611,10 +4461,12 @@
     "leader": false,
     "mul": true,
     "muzin": false,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
@@ -3626,6 +4478,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3682,6 +4535,7 @@
   "smwgw2gnyn5ad": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -3689,10 +4543,12 @@
     "leader": false,
     "mul": true,
     "muzin": false,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
@@ -3704,6 +4560,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3770,15 +4627,16 @@
     "total": false,
     "troop": false
    },
-   "himeOnly": 1,
    "init": 1,
    "mulBy": "hime4",
    "muzin": 0,
    "name": "冥妃神鈴戟",
    "noAdd": 1,
    "noMimic": 1,
+   "onlyTo": "hime",
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 1000,
@@ -3828,6 +4686,7 @@
   "smwgwicmfrydz": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -3835,10 +4694,12 @@
     "leader": false,
     "mul": true,
     "muzin": false,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
@@ -3850,6 +4711,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -3864,6 +4726,7 @@
   "smwgwooruuklf": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -3871,10 +4734,12 @@
     "leader": false,
     "mul": true,
     "muzin": false,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
@@ -3886,6 +4751,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 400,
@@ -3935,6 +4801,7 @@
   "smwgwyturzksd": {
    "coefBy": "people",
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -3942,10 +4809,12 @@
     "leader": false,
     "mul": true,
     "muzin": true,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
@@ -3957,6 +4826,7 @@
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 500,
@@ -4026,6 +4896,7 @@
     "弓騎馬"
    ],
    "effs": {
+    "cut": false,
     "dup": false,
     "enemy": false,
     "fukutsu": false,
@@ -4033,10 +4904,12 @@
     "leader": false,
     "mul": true,
     "muzin": true,
+    "sadd": false,
     "self": false,
     "speed": false,
     "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
@@ -4054,6 +4927,7 @@
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -4134,6 +5008,7 @@
     "speed": false,
     "split": false,
     "stat": false,
+    "tmax": false,
     "total": false,
     "troop": false
    },
@@ -4150,6 +5025,7 @@
    "saddSoldiers": [],
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -4206,13 +5082,15 @@
     "hisho": false,
     "muzin": false,
     "speed": true,
-    "split": false
+    "split": false,
+    "tmax": false
    },
    "init": 0,
    "muzin": 0,
    "name": "魁星ノ神弓",
    "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 1650,
@@ -4287,6 +5165,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 80,
@@ -4324,6 +5203,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 160,
@@ -4362,47 +5242,48 @@
    "side": "防御",
    "tbBy": "hime",
    "tbSelf": 0,
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 4.5,
-     "totalBuff": 1.25,
+     "totalBuff": 25,
      "tr": 0
     },
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 5,
-     "totalBuff": 1.26,
+     "totalBuff": 26,
      "tr": 1
     },
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 5.5,
-     "totalBuff": 1.27,
+     "totalBuff": 27,
      "tr": 2
     },
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 6,
-     "totalBuff": 1.28,
+     "totalBuff": 28,
      "tr": 3
     },
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 6.5,
-     "totalBuff": 1.29,
+     "totalBuff": 29,
      "tr": 4
     },
     {
      "base": 0,
      "coef": 0,
      "tbCoef": 7,
-     "totalBuff": 1.3,
+     "totalBuff": 30,
      "tr": 5
     }
    ],
@@ -4436,47 +5317,48 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.55,
+     "totalBuff": 55,
      "tr": 0
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.58,
+     "totalBuff": 58,
      "tr": 1
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.62,
+     "totalBuff": 62,
      "tr": 2
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.67,
+     "totalBuff": 67,
      "tr": 3
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.73,
+     "totalBuff": 73,
      "tr": 4
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.8,
+     "totalBuff": 80,
      "tr": 5
     },
     {
      "base": 0,
      "coef": 0,
-     "totalBuff": 1.84,
+     "totalBuff": 84,
      "tr": 6
     }
    ],
@@ -4510,6 +5392,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -4547,6 +5430,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -4584,6 +5468,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -4621,6 +5506,7 @@
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 500,
@@ -4702,6 +5588,7 @@
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 510,
@@ -4783,6 +5670,7 @@
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -4864,6 +5752,7 @@
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 200,
@@ -4938,6 +5827,7 @@
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -4966,6 +5856,7 @@
    "name": "六字の采配",
    "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 30,
@@ -5003,6 +5894,7 @@
    "noMimic": 1,
    "side": "攻撃",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 150,
@@ -5042,6 +5934,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 360,
@@ -5105,6 +5998,7 @@
    "name": "皇天覇虎",
    "noAdd": 0,
    "side": "攻撃",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 100,
@@ -5167,6 +6061,7 @@
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
+   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
