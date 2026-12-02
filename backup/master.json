@@ -6043,7 +6043,7 @@
     "hisho": false,
     "leader": false,
     "mul": true,
-    "muzin": false,
+    "muzin": true,
     "sadd": false,
     "self": false,
     "speed": false,
@@ -6055,19 +6055,19 @@
    },
    "init": 1,
    "mulBy": "fixed",
-   "muzin": 0,
+   "muzin": 1,
    "name": "剛毅槍閃",
    "noAdd": 1,
    "noMimic": 1,
    "side": "防御",
    "tbBy": "fixed",
-   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
      "coef": 0,
      "mulLimit": 3.5,
      "mulNormal": 1,
+     "muzin": 1,
      "tr": 0
     },
     {
@@ -6075,6 +6075,7 @@
      "coef": 0,
      "mulLimit": 3.6,
      "mulNormal": 1,
+     "muzin": 1,
      "tr": 1
     },
     {
@@ -6082,6 +6083,7 @@
      "coef": 0,
      "mulLimit": 3.8,
      "mulNormal": 1,
+     "muzin": 1,
      "tr": 2
     },
     {
@@ -6089,6 +6091,7 @@
      "coef": 0,
      "mulLimit": 4,
      "mulNormal": 1,
+     "muzin": 1,
      "tr": 3
     },
     {
@@ -6096,6 +6099,7 @@
      "coef": 0,
      "mulLimit": 4.2,
      "mulNormal": 1,
+     "muzin": 1,
      "tr": 4
     },
     {
@@ -6103,6 +6107,7 @@
      "coef": 0,
      "mulLimit": 4.5,
      "mulNormal": 1,
+     "muzin": 1,
      "tr": 5
     },
     {
@@ -6110,6 +6115,7 @@
      "coef": 0,
      "mulLimit": 5,
      "mulNormal": 1,
+     "muzin": 1,
      "tr": 6
     }
    ],
