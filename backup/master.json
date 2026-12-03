@@ -643,6 +643,21 @@
    "side": "防御",
    "troops": 4990
   },
+  "n2604_7jzn": {
+   "baseDef": 1780,
+   "baseStat": 2040,
+   "cost": 4,
+   "growth": 155,
+   "growthDef": 129,
+   "hime": 0,
+   "initName": "縮地",
+   "kengou": 1,
+   "name": "瀬田宗次郎",
+   "no": 2604,
+   "rarity": "極",
+   "side": "攻撃",
+   "troops": 4820
+  },
   "n2796_5sef": {
    "baseDef": 990,
    "baseStat": 990,
@@ -6117,6 +6132,80 @@
      "mulNormal": 1,
      "muzin": 1,
      "tr": 6
+    }
+   ],
+   "xskill": 0
+  },
+  "smx6otj5y3nk2": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
+    "mul": true,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
+    "stat": false,
+    "tmax": false,
+    "total": false,
+    "troop": false
+   },
+   "init": 1,
+   "mulBy": "fixed",
+   "muzin": 0,
+   "name": "縮地",
+   "noAdd": 1,
+   "noMimic": 1,
+   "side": "攻撃",
+   "tbBy": "fixed",
+   "trs": [
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 1,
+     "mulNormal": 2,
+     "tr": 0
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 1,
+     "mulNormal": 2.1,
+     "tr": 1
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 1,
+     "mulNormal": 2.2,
+     "tr": 2
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 1,
+     "mulNormal": 2.3,
+     "tr": 3
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 1,
+     "mulNormal": 2.4,
+     "tr": 4
+    },
+    {
+     "base": 0,
+     "coef": 0,
+     "mulLimit": 1,
+     "mulNormal": 2.5,
+     "tr": 5
     }
    ],
    "xskill": 0
