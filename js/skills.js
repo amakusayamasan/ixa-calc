@@ -91,7 +91,13 @@ const troopToOf = d => {
 /* 「自身のもつ兵種」:このスキルを持つ武将が選んでいる兵種と同じ兵種の武将も数える */
 const tbOwnOf = d => toFlag(d?.tbOwn) === 1;
 /* コスト減(自合流使用コストを減らす):①スキルを付けた武将のコスト分 ②決めた数値(TR表) */
-const CUT_BY = { self: 'スキルを付けた武将のコスト分', value: '決めた数値(TR表で入力)' };
+const CUT_BY = {
+  self: 'スキルを付けた武将のコスト分',
+  cap: '付けた武将のコスト分(上限あり・TR表で入力)',
+  value: '決めた数値(TR表で入力)',
+};
+/* TR表の「コスト減」に値を入れる減らし方(決めた数値・上限) */
+const cutHasV = d => ['value', 'cap'].includes(cutByOf(d));
 const cutByOf = d => (CUT_BY[d?.cutBy] ? d.cutBy : 'self');
 /* 兵士攻撃力(防御力)加算:コスト減の合計1につき、対象兵科・兵種の武将の兵士攻撃力に足す(初期スキル) */
 const saddBranchesOf = d => (Array.isArray(d?.saddBranches) ? d.saddBranches : []);
@@ -301,7 +307,7 @@ function normalizeSkill(d) {
           o.coef = 0;
         }
         for (const [k] of EXTRA_EFFS) if (effsOf(d)[k] && hasV(t[k])) o[k] = N(t[k]);
-        if (effsOf(d).cut && cutByOf(d) === 'value') o.costCut = N(t.costCut);
+        if (effsOf(d).cut && cutHasV(d)) o.costCut = N(t.costCut);
         if (toFlag(d.init) && effsOf(d).sadd) o.soldierAdd = N(t.soldierAdd);
         /* 追加スキルを攻撃と防御で分けるときは、素スキル上昇率・係数の(防)の値も保存する */
         if (!toFlag(d.init) && splitOn(d))

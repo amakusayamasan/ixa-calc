@@ -40,10 +40,16 @@ function cardTrs(c) {
         if (ef.enemy) o.enemyAdd = true;
         if (ef.troopSelf) o.troopSelf = true;
         if (ef.troop) o.troopTo = troopToOf(sk.d);
-        /* コスト減(初期スキル):①武将のコスト分 ②決めた数値 */
+        /* コスト減(初期スキル):①武将のコスト分 ②決めた数値 ③武将のコスト分(上限あり) */
         /* 兵数を陣形内の最大に揃える(防御部隊だけ) */
         if (ef.tmax) o.tmax = true;
-        if (ef.cut) o.cut = cutByOf(sk.d) === 'self' ? { self: true } : { v: N(e.costCut) };
+        if (ef.cut)
+          o.cut =
+            cutByOf(sk.d) === 'self'
+              ? { self: true }
+              : cutByOf(sk.d) === 'cap'
+                ? { cap: N(e.costCut) }
+                : { v: N(e.costCut) };
         /* 兵士攻撃力(防御力)加算:この部隊で使う側のスキルだけ */
         if (ef.sadd && forMode(sk.d))
           o.sadd = {

@@ -184,7 +184,8 @@ function costCut(drop = dupDropped()) {
     /* ①武将のコスト分は部隊で1人分だけ(重複不可)。付けた武将が複数いれば、コストがいちばん大きい武将の分 */
     let self = false;
     if (t && !t.loOff && !drop.has(i + ':init')) {
-      if (t.cut) t.cut.self ? (self = true) : (cut += N(t.cut.v));
+      if (t.cut)
+        t.cut.self ? (self = true) : (cut += t.cut.cap != null ? Math.min(cost, N(t.cut.cap)) : N(t.cut.v));
       /* 無尽:無尽1につきコスト0.5減 */
       cut += MUZIN_CUT * cardMuzin(c, s.tr);
     }
@@ -193,10 +194,11 @@ function costCut(drop = dupDropped()) {
         d = sel?.id && M.skills.get(sel.id);
       if (!d || drop.has(i + ':' + k)) continue;
       cut += MUZIN_CUT * skillMuzin(d, sel.tr);
-      if (effsOf(d).cut)
-        cutByOf(d) === 'self'
-          ? (self = true)
-          : (cut += N(trsOf(d).find(x => N(x.tr) === N(sel.tr))?.costCut));
+      if (effsOf(d).cut) {
+        const v = N(trsOf(d).find(x => N(x.tr) === N(sel.tr))?.costCut);
+        /* ③上限あり:付けた武将のコスト分(上限まで)。付けた武将ごとに足す */
+        cutByOf(d) === 'self' ? (self = true) : (cut += cutByOf(d) === 'cap' ? Math.min(cost, v) : v);
+      }
     }
     if (self) selfMax = Math.max(selfMax, cost);
   });

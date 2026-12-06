@@ -164,7 +164,7 @@ const COL_HELP = [
   [
     HELP_SK,
     'コスト減の減らし方 / コスト減',
-    '自合流使用コストを減らすスキル。減らし方は「スキルを付けた武将のコスト分」か「決めた数値」(数値はコスト減の列)。空欄ならコスト減なし',
+    '自合流使用コストを減らすスキル。減らし方は「スキルを付けた武将のコスト分」「付けた武将のコスト分(上限あり)」「決めた数値」(上限・数値はコスト減の列)。空欄ならコスト減なし',
   ],
   [
     HELP_SK,
@@ -334,7 +334,7 @@ async function downloadXlsx(withData) {
               ]
             : ['', '', '', '']),
           effsOf(d).cut ? CUT_BY[cutByOf(d)] : '',
-          effsOf(d).cut && cutByOf(d) === 'value' ? (t.costCut ?? '') : '',
+          effsOf(d).cut && cutHasV(d) ? (t.costCut ?? '') : '',
           ...(ini && effsOf(d).sadd
             ? [
                 t.soldierAdd ?? '',
@@ -545,7 +545,13 @@ function readSkillRow(s, row, ix) {
   if (ix('コスト減の減らし方') >= 0) {
     const v = val(ix('コスト減の減らし方'));
     s.effFlags = { ...(s.effFlags || {}), cut: v != null };
-    if (v != null) s.cutBy = /数値/.test(String(v)) || String(v) === 'value' ? 'value' : 'self';
+    if (v != null)
+      s.cutBy =
+        /上限/.test(String(v)) || String(v) === 'cap'
+          ? 'cap'
+          : /数値/.test(String(v)) || String(v) === 'value'
+            ? 'value'
+            : 'self';
   }
   /* 兵士攻撃・防御力加算の対象 */
   if (val(ix('兵士加算の自身のもつ兵種')) != null) s.saddOwn = toFlag(row[ix('兵士加算の自身のもつ兵種')]);
