@@ -13,7 +13,7 @@ const BULK_TR_KEY = 'ixa-bulk-tr-v1';
 const bulk = {
   open: false,
   people: '',
-  tr: N(store.get(BULK_TR_KEY)),
+  tr: Math.min(N(store.get(BULK_TR_KEY)), SKILL_MAX_TR),
   q: '',
   pick: [null, null, null],
   /* 選んだスキルは部隊タイプ(攻撃・防御)ごとに覚える。切り替えたら、その部隊タイプで選んでいたものに戻す */
@@ -71,7 +71,8 @@ function renderBulk() {
   $('bulkBtn').setAttribute('aria-expanded', bulk.open);
   p.hidden = !bulk.open;
   if (!bulk.open) return;
-  const maxTr = Math.max(5, ...[...M.skills.values()].flatMap(d => trsOf(d).map(t => N(t.tr))));
+  /* 付与できるスキルはTR5まで */
+  const maxTr = SKILL_MAX_TR;
   const seg = (items, cur, attr) =>
     items
       .map(([v, l]) => `<button type="button" ${attr}="${v}" aria-pressed="${cur === v}">${l}</button>`)

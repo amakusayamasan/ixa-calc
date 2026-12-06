@@ -387,6 +387,8 @@ $('editor').addEventListener('click', async e => {
   if (act === 'addtr') {
     syncDraft();
     const last = draft.data.trs[draft.data.trs.length - 1] || {};
+    /* 付与できるスキルはTR5まで */
+    if (!isInitSkill(draft.data) && N(last.tr) >= SKILL_MAX_TR && draft.data.trs.length) return;
     draft.data.trs.push({ ...last, tr: N(last.tr) + 1 });
     renderEditor();
     return;
@@ -524,6 +526,8 @@ function validate(coll, d) {
 }
 /* 特殊効果にチェックを入れた項目は、すべてのTRで値が必須(攻撃と防御で分けるときの(防)の列は空欄なら攻撃と同じ値なので任意) */
 function skillEffectMissing(d) {
+  if (!isInitSkill(d) && trsOf(d).some(t => N(t.tr) > SKILL_MAX_TR))
+    return `付与できるスキルはTR${SKILL_MAX_TR}までです(TR6は付与できません)。TR6の行を削除してください`;
   if (dupOn(d) && !(N(d.dupMax) > 0)) return '重複上限を入力してください(1以上)';
   const head = ['tr', 'base', 'coef', 'mimicRate'];
   const cols = skillTrCols(d).filter(([f]) => !head.includes(f) && !SPLIT_FIELDS.some(x => f === x + 'D'));

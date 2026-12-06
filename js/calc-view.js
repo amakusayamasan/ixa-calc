@@ -301,8 +301,8 @@ function soldierOpts(sel) {
       .join('')
   );
 }
-function trOpts(d, sel) {
-  const t = trsOf(d);
+function trOpts(d, sel, attach = false) {
+  const t = attach ? attachTrs(d) : trsOf(d);
   if (!t.length) return '<option value="">—</option>';
   return t
     .map(x => `<option value="${N(x.tr)}"${N(x.tr) === N(sel) ? ' selected' : ''}>TR${N(x.tr)}</option>`)
@@ -370,7 +370,7 @@ function fixForm(form) {
 /* 追加スキル・極限スキルの欄(スキルの検索・TR・効果)。off=傑なので付けられない */
 function skillRow(i, k, label, s, off) {
   const sk = M.skills.get(s.id);
-  const tr = `<select id="${k}tr-${i}" data-i="${i}" data-k="${k}tr" aria-label="${label}のTR"${s.id && !off ? '' : ' disabled'}>${trOpts(sk, s.tr)}</select>`;
+  const tr = `<select id="${k}tr-${i}" data-i="${i}" data-k="${k}tr" aria-label="${label}のTR"${s.id && !off ? '' : ' disabled'}>${trOpts(sk, s.tr, true)}</select>`;
   return `<div class="field"><label class="label" for="${k}-${i}">${label}</label><div class="pair">
     ${comboBox(i, k, sk?.name || '', off ? '傑は付与不可' : 'なし', off)}
     ${tr}</div><p class="eff" id="eff-${k}-${i}" aria-live="polite"></p></div>`;
@@ -399,9 +399,9 @@ function slotHtml(s, i) {
 }
 /* TRが無いときは、いちばん高いTRに合わせる */
 const fitTr = (d, tr) => {
-  const t = trsOf(d);
+  const t = attachTrs(d);
   if (!t.length) return 0;
-  return trEntry(d, tr) ? N(tr) : N(t[t.length - 1].tr);
+  return N(tr) <= SKILL_MAX_TR && trEntry(d, tr) ? N(tr) : N(t[t.length - 1].tr);
 };
 $('slots').addEventListener('click', e => {
   const b = e.target.closest('[data-alloc]');

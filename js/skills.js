@@ -118,6 +118,9 @@ const SPLIT_FIELDS = [
   'mulNormalCoef',
   'mulLimitCoef',
 ];
+/* 付与できるスキル(追加スキル・極限スキルに付けるもの)はTR5まで。TR6は付与できない */
+const SKILL_MAX_TR = 5;
+const attachTrs = d => trsOf(d).filter(t => N(t.tr) <= SKILL_MAX_TR);
 /* ---------- 総バフの単位 ----------
    総バフはゲームの表記どおり%で入れる(55%上昇なら55)。素バフは倍率(3倍なら3)のまま */
 /* 前に出力したExcel(総バフが倍率の列)を読むときだけ使う:1.55 → 55 */
