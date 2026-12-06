@@ -157,7 +157,7 @@ const derivedEffs = d => {
     ne1 = f => tr.some(t => hasV(t[f]) && N(t[f]) !== 1),
     has = f => tr.some(t => hasV(t[f]));
   return {
-    muzin: N(d?.muzin) > 0 || has('muzin'),
+    muzin: N(d?.muzin) > 0 || tr.some(t => N(t.muzin) > 0),
     hisho: has('hisho'),
     fukutsu: has('fukutsu'),
     speed: has('speed'),
