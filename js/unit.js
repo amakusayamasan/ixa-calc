@@ -168,11 +168,12 @@ function slotMul(i, t, raw) {
 
 /* ---------- コスト減(自合流使用コスト) ----------
    部隊のコスト合計(武将マスタの武将コスト)から、部隊内のスキル(初期・追加・極限)の「コスト減」を引いたものが自合流使用コスト。
-   ①スキルを付けた武将のコスト分(1人につき1回) ②決めた数値。無尽を持つスキルも無尽1につき0.5減らす(MUZIN_CUT)。①→②の順に引き、0より下がらない(引ける合計は部隊のコスト合計まで) */
+   ①スキルを付けた武将のコスト分(部隊で1人分だけ) ②決めた数値。無尽を持つスキルも無尽1につき0.5減らす(MUZIN_CUT)。①→②の順に引き、0より下がらない(引ける合計は部隊のコスト合計まで) */
 const MUZIN_CUT = 0.5;
 function costCut(drop = dupDropped()) {
   let total = 0,
-    cut = 0;
+    cut = 0,
+    selfMax = 0;
   if (!form) return { total, cut, left: 0 };
   form.slots.forEach((s, i) => {
     const c = M.cards.get(s.card);
@@ -180,7 +181,7 @@ function costCut(drop = dupDropped()) {
     const cost = slotCost(s);
     total += cost;
     const { t } = slotEff(i);
-    /* ①武将のコスト分は1人につき1回だけ(同じ武将に複数付けても重ならない) */
+    /* ①武将のコスト分は部隊で1人分だけ(重複不可)。付けた武将が複数いれば、コストがいちばん大きい武将の分 */
     let self = false;
     if (t && !t.loOff && !drop.has(i + ':init')) {
       if (t.cut) t.cut.self ? (self = true) : (cut += N(t.cut.v));
@@ -197,8 +198,9 @@ function costCut(drop = dupDropped()) {
           ? (self = true)
           : (cut += N(trsOf(d).find(x => N(x.tr) === N(sel.tr))?.costCut));
     }
-    if (self) cut += cost;
+    if (self) selfMax = Math.max(selfMax, cost);
   });
+  cut += selfMax;
   cut = Math.min(Math.max(cut, 0), total);
   return { total, cut, left: total - cut };
 }
