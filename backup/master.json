@@ -6281,6 +6281,206 @@
     }
    ],
    "xskill": 0
+  },
+  "smxbwj4aqvvcj": {
+   "coefBy": "people",
+   "cutBy": "self",
+   "effs": {
+    "cut": true
+   },
+   "init": 0,
+   "muzin": 0,
+   "name": "影王絶技",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 440,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 150,
+     "tr": 0
+    },
+    {
+     "base": 490,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 160,
+     "tr": 1
+    },
+    {
+     "base": 630,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 170,
+     "tr": 2
+    },
+    {
+     "base": 920,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 180,
+     "tr": 3
+    },
+    {
+     "base": 1280,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 200,
+     "tr": 4
+    },
+    {
+     "base": 1510,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 250,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbwj4f0kahd": {
+   "coefBy": "people",
+   "cutBy": "self",
+   "effs": {
+    "cut": true
+   },
+   "init": 0,
+   "muzin": 0,
+   "name": "喰代ノ梟忍",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 70,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbwj4htps18": {
+   "coefBy": "people",
+   "cutBy": "self",
+   "effs": {
+    "cut": true
+   },
+   "init": 0,
+   "muzin": 0,
+   "name": "千秋万歳",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 800,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 1020,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 1092,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 1188,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 3
+    },
+    {
+     "base": 1308,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 4
+    },
+    {
+     "base": 1440,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbwj4jzmz9w": {
+   "coefBy": "people",
+   "cutBy": "self",
+   "effs": {
+    "cut": true
+   },
+   "init": 0,
+   "muzin": 0,
+   "name": "飛幻忍術",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 394,
+     "coef": 0,
+     "hisho": 12,
+     "muzin": 0,
+     "speed": 150,
+     "tr": 0
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbwj4m7l2sh": {
+   "coefBy": "people",
+   "cutBy": "self",
+   "effs": {
+    "cut": true
+   },
+   "init": 0,
+   "muzin": 0,
+   "name": "夜叉源氏轟",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 90,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbwj4o8ht2r": {
+   "coefBy": "people",
+   "cutBy": "self",
+   "effs": {
+    "cut": true
+   },
+   "init": 0,
+   "muzin": 0,
+   "name": "絡繰傀儡",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 92,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    }
+   ],
+   "xskill": 0
   }
  },
  "soldiers": {
