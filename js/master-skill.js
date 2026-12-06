@@ -149,6 +149,7 @@ function skillNotes(d) {
     b = sw(d);
   const notes = [
     'スキル上昇率 = 素スキル上昇率 + 係数 × (人数 / 部隊内の同じスキルの数 / 部隊内のXスキルの数 / 部隊内の飛翔の数 / 敵武将の総コスト / 部隊内の兵科・兵種の数)。敵武将の総コスト = 平均コスト × 人数。「部隊移動速度/係数」は計算のしかたが違います(下の説明)。',
+    ef.takuetsu && '卓越追加確率は%で入れます(70%なら70)。登録しておくだけで、火力の計算にはまだ使いません。',
     onlyToOf(d) !== 'all' &&
       `効果の対象が「${ONLY_TO[onlyToOf(d)]}」:このスキルのスキル上昇率は、${{ hime: '姫(武将マスタで姫)', kengou: '剣豪(武将マスタで剣豪)', ha: '覇(レアリティが覇・天)' }[onlyToOf(d)]}の武将の素攻にだけ掛かります(倍枠・無尽はふつうどおり)。`,
     coefByOf(d) === 'speed' &&
@@ -211,8 +212,8 @@ const EFFECTS = [
     /* 攻撃or防御が「攻撃・防御」のときだけ(模倣スキルは出さない) */
     show: d => skillSide(d) === '攻撃・防御' && (toFlag(d.init) === 1 || !isMimic(d)),
   },
-  /* TRごとに値を持つ効果(速度スキル・飛翔・不屈・無尽) */
-  ...['speed', 'hisho', 'fukutsu', 'muzin'].map(k => {
+  /* TRごとに値を持つ効果(速度スキル・飛翔・不屈・無尽・卓越追加確率。卓越追加確率は登録だけで計算には使わない) */
+  ...['speed', 'hisho', 'fukutsu', 'muzin', 'takuetsu'].map(k => {
     const l = EXTRA_EFFS.find(([x]) => x === k)[1];
     return { k, kind: 'both', input: 'effx', label: () => l, cols: () => [[k, l]] };
   }),

@@ -149,6 +149,8 @@ const EXTRA_EFFS = [
   ['hisho', '飛翔'],
   ['fukutsu', '不屈'],
   ['speed', '速度スキル'],
+  /* 卓越追加確率:登録だけ(火力の計算には使わない) */
+  ['takuetsu', '卓越追加確率'],
 ];
 /* 特殊効果のチェック。保存したチェックを優先し、保存していない項目は値の入り方から決める */
 const effsOf = d => ({ ...derivedEffs(d), ...(d?.effs || {}) });
@@ -161,6 +163,7 @@ const derivedEffs = d => {
     hisho: has('hisho'),
     fukutsu: has('fukutsu'),
     speed: has('speed'),
+    takuetsu: has('takuetsu'),
     stat: ne1('statBuff'),
     mul: ne1('mulNormal') || ne1('mulLimit') || mulCounts(d) || mulInitLv(d),
     total: tr.some(t => N(t.totalBuff) !== 0) || tbCoefOn(d),
