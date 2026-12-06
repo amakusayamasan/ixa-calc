@@ -16,9 +16,16 @@ const bulk = {
   tr: N(store.get(BULK_TR_KEY)),
   q: '',
   pick: [null, null, null],
+  /* 選んだスキルは部隊タイプ(攻撃・防御)ごとに覚える。切り替えたら、その部隊タイプで選んでいたものに戻す */
+  picks: {},
   target: 'all',
   msg: '',
 };
+function bulkSwitchMode(from, to) {
+  bulk.picks[from] = bulk.pick;
+  bulk.pick = bulk.picks[to] || [null, null, null];
+  bulk.msg = '';
+}
 /* 並べ替え・表示の値:今の部隊タイプ(攻撃・防御)の値で、人数・総コストの掛け方だけ数字で比べる */
 function bulkValue(d, tr) {
   const t0 = trEntry(d, tr);

@@ -224,6 +224,11 @@ const legends = p => p.$$eval('.subbox legend', e => e.map(x => x.textContent));
     await p.click('[data-bulk-pick="x"]');
     ok('Xスキルは極限に選べない', await p.textContent('#bulkMsg'), 'Xスキルは極限に選べません。通常1・通常2が空いているときに選んでください');
     ok('Xスキルの行は薄くなる', await p.$eval('[data-bulk-pick="x"]', e => e.classList.contains('off')), true);
+    /* 選んだスキルは部隊タイプごと:防御に切り替えると空、攻撃に戻すと元どおり */
+    await p.click('[data-mode=def]');
+    ok('防御に切り替えると選択は空', await p.evaluate(() => bulk.pick), [null, null, null]);
+    await p.click('[data-mode=atk]');
+    ok('攻撃に戻すと選択が戻る', await p.evaluate(() => bulk.pick.slice(0, 2)), ['a', 'b']);
     await p.click('[data-bulk-pick="a"]');
     await p.click('[data-bulk-pick="x"]');
     await p.click('[data-bulk-pick="c"]');

@@ -607,6 +607,7 @@ const forms = { atk: null, def: null };
 function setMode(m) {
   if (m === mode || !MODES[m]) return;
   forms[mode] = form;
+  bulkSwitchMode(mode, m);
   mode = m;
   form = forms[m];
   $('jbpanel').hidden = true;
