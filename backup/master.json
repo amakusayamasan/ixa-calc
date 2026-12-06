@@ -5049,7 +5049,7 @@
     "enemy": false,
     "fukutsu": false,
     "hisho": false,
-    "leader": false,
+    "leader": true,
     "mul": false,
     "muzin": false,
     "sadd": true,
@@ -5074,7 +5074,6 @@
    "saddSoldiers": [],
    "side": "攻撃",
    "tbBy": "fixed",
-   "tbUnit": "pct",
    "trs": [
     {
      "base": 0,
@@ -6478,6 +6477,916 @@
      "coef": 0,
      "muzin": 0,
      "tr": 0
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbwrd9livyk": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "fukutsu": false,
+    "hisho": false,
+    "muzin": false,
+    "speed": false,
+    "split": false,
+    "tmax": false
+   },
+   "init": 0,
+   "muzin": 0,
+   "name": "三星一統射陣",
+   "noAdd": 0,
+   "side": "防御",
+   "trs": [
+    {
+     "base": 154,
+     "coef": 0,
+     "tr": 0
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbxmhpzl602": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "花信風",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "防御",
+   "trs": [
+    {
+     "base": 440,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 510,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 680,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 890,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 3
+    },
+    {
+     "base": 1330,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 4
+    },
+    {
+     "base": 1770,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbxmhuiv59p": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
+    "mul": false,
+    "muzin": true,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
+    "stat": false,
+    "tmax": false,
+    "total": false,
+    "troop": false
+   },
+   "init": 1,
+   "muzin": 0,
+   "name": "外道煉獄",
+   "noAdd": 1,
+   "noMimic": 1,
+   "onlyTo": "all",
+   "side": "攻撃・防御",
+   "tbBy": "fixed",
+   "trs": [
+    {
+     "base": 134,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbxmhx9g4d9": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "神羅聖域",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃・防御",
+   "trs": [
+    {
+     "base": 900,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 940,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 1000,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 1070,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 3
+    },
+    {
+     "base": 1150,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 4
+    },
+    {
+     "base": 1240,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbxmhznflni": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "千里必勝ノ神算",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃・防御",
+   "trs": [
+    {
+     "base": 1010,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 1070,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 1190,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 1370,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 3
+    },
+    {
+     "base": 1600,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 4
+    },
+    {
+     "base": 1870,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbxmi1xbxe3": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "天逆ノ冥牙",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃・防御",
+   "trs": [
+    {
+     "base": 1050,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 1120,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 1200,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 1320,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 3
+    },
+    {
+     "base": 1440,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 4
+    },
+    {
+     "base": 1570,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbxmi47va2z": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
+    "mul": false,
+    "muzin": true,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
+    "stat": false,
+    "tmax": false,
+    "total": false,
+    "troop": false
+   },
+   "init": 1,
+   "muzin": 0,
+   "name": "八界径略",
+   "noAdd": 1,
+   "noMimic": 1,
+   "onlyTo": "all",
+   "side": "攻撃・防御",
+   "tbBy": "fixed",
+   "trs": [
+    {
+     "base": 420,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbxmi6593fu": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "万界神謀",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃・防御",
+   "trs": [
+    {
+     "base": 800,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 850,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 920,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 1000,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 3
+    },
+    {
+     "base": 1090,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 4
+    },
+    {
+     "base": 1200,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbxmi8uhy2f": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "無形ノ異形",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "防御",
+   "trs": [
+    {
+     "base": 800,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 850,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 910,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 990,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 3
+    },
+    {
+     "base": 1090,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 4
+    },
+    {
+     "base": 1200,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbxmiawfu17": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
+    "mul": false,
+    "muzin": true,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
+    "stat": false,
+    "tmax": false,
+    "total": false,
+    "troop": false
+   },
+   "init": 1,
+   "muzin": 0,
+   "name": "盟王ノ威才",
+   "noAdd": 1,
+   "noMimic": 1,
+   "onlyTo": "all",
+   "side": "防御",
+   "tbBy": "fixed",
+   "trs": [
+    {
+     "base": 350,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    }
+   ],
+   "xskill": 0
+  },
+  "smxbxmidxtero": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "歪魂不屈",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "防御",
+   "trs": [
+    {
+     "base": 1000,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 1060,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 1130,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 1230,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 3
+    },
+    {
+     "base": 1360,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 4
+    },
+    {
+     "base": 1500,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxby2n0irgzj": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 1,
+   "name": "牙突・弐式",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 1020,
+     "coef": 0,
+     "muzin": 1,
+     "tr": 0
+    },
+    {
+     "base": 1060,
+     "coef": 0,
+     "muzin": 1,
+     "tr": 1
+    },
+    {
+     "base": 1130,
+     "coef": 0,
+     "muzin": 1,
+     "tr": 2
+    },
+    {
+     "base": 1210,
+     "coef": 0,
+     "muzin": 1,
+     "tr": 3
+    },
+    {
+     "base": 1350,
+     "coef": 0,
+     "muzin": 1,
+     "tr": 4
+    },
+    {
+     "base": 1550,
+     "coef": 0,
+     "muzin": 1,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxby2n5qg8lt": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "虎賁統帥",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 1130,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 200,
+     "tr": 0
+    },
+    {
+     "base": 1170,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 210,
+     "tr": 1
+    },
+    {
+     "base": 1260,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 220,
+     "tr": 2
+    },
+    {
+     "base": 1440,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 230,
+     "tr": 3
+    },
+    {
+     "base": 1660,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 240,
+     "tr": 4
+    },
+    {
+     "base": 1910,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 250,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxby2n7fnyxm": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "星神闘覇",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 740,
+     "coef": 0,
+     "hisho": 15,
+     "muzin": 0,
+     "speed": 200,
+     "tr": 0
+    },
+    {
+     "base": 800,
+     "coef": 0,
+     "hisho": 15,
+     "muzin": 0,
+     "speed": 210,
+     "tr": 1
+    },
+    {
+     "base": 920,
+     "coef": 0,
+     "hisho": 15,
+     "muzin": 0,
+     "speed": 225,
+     "tr": 2
+    },
+    {
+     "base": 1130,
+     "coef": 0,
+     "hisho": 15,
+     "muzin": 0,
+     "speed": 240,
+     "tr": 3
+    },
+    {
+     "base": 1370,
+     "coef": 0,
+     "hisho": 15,
+     "muzin": 0,
+     "speed": 260,
+     "tr": 4
+    },
+    {
+     "base": 1660,
+     "coef": 0,
+     "hisho": 15,
+     "muzin": 0,
+     "speed": 300,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxby2n9f5c40": {
+   "coefBy": "same",
+   "coefMaxTr": 1,
+   "init": 0,
+   "muzin": 0,
+   "name": "絶界滅刃",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 0,
+     "coef": 340,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 0,
+     "coef": 360,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 0,
+     "coef": 390,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 0,
+     "coef": 430,
+     "muzin": 0,
+     "tr": 3
+    },
+    {
+     "base": 0,
+     "coef": 460,
+     "muzin": 0,
+     "tr": 4
+    },
+    {
+     "base": 0,
+     "coef": 500,
+     "muzin": 0,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxby2nbzdzii": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 1,
+   "name": "絶無灰尽",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 1010,
+     "coef": 0,
+     "fukutsu": 1,
+     "muzin": 1,
+     "tr": 0
+    },
+    {
+     "base": 1055,
+     "coef": 0,
+     "fukutsu": 1,
+     "muzin": 1,
+     "tr": 1
+    },
+    {
+     "base": 1115,
+     "coef": 0,
+     "fukutsu": 1,
+     "muzin": 1,
+     "tr": 2
+    },
+    {
+     "base": 1200,
+     "coef": 0,
+     "fukutsu": 1,
+     "muzin": 1,
+     "tr": 3
+    },
+    {
+     "base": 1340,
+     "coef": 0,
+     "fukutsu": 1,
+     "muzin": 1,
+     "tr": 4
+    },
+    {
+     "base": 1530,
+     "coef": 0,
+     "fukutsu": 1,
+     "muzin": 1,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxby2nepoce3": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "覇天金剛",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃・防御",
+   "trs": [
+    {
+     "base": 1350,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 100,
+     "tr": 0
+    },
+    {
+     "base": 1500,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 110,
+     "tr": 1
+    },
+    {
+     "base": 1730,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 130,
+     "tr": 2
+    },
+    {
+     "base": 2000,
+     "coef": 0,
+     "muzin": 0,
+     "speed": 150,
+     "tr": 3
+    }
+   ],
+   "xskill": 0
+  },
+  "smxby2ngttgij": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "破軍騎行",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 750,
+     "coef": 0,
+     "fukutsu": 2,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 900,
+     "coef": 0,
+     "fukutsu": 2,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 1080,
+     "coef": 0,
+     "fukutsu": 2,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 1300,
+     "coef": 0,
+     "fukutsu": 2,
+     "muzin": 0,
+     "tr": 3
+    }
+   ],
+   "xskill": 0
+  },
+  "smxby2nj1pkcq": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 2,
+   "name": "覆天征軍",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 900,
+     "coef": 0,
+     "muzin": 2,
+     "tr": 0
+    },
+    {
+     "base": 950,
+     "coef": 0,
+     "muzin": 2,
+     "tr": 1
+    },
+    {
+     "base": 1020,
+     "coef": 0,
+     "muzin": 2,
+     "tr": 2
+    },
+    {
+     "base": 1110,
+     "coef": 0,
+     "muzin": 2,
+     "tr": 3
+    },
+    {
+     "base": 1230,
+     "coef": 0,
+     "muzin": 2,
+     "tr": 4
+    },
+    {
+     "base": 1380,
+     "coef": 0,
+     "muzin": 2,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxby2nl7ub3v": {
+   "coefBy": "people",
+   "cutBy": "value",
+   "effs": {
+    "cut": true
+   },
+   "init": 0,
+   "muzin": 0,
+   "name": "龍驤虎躍",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃・防御",
+   "trs": [
+    {
+     "base": 810,
+     "coef": 0,
+     "costCut": 1,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 910,
+     "coef": 0,
+     "costCut": 1,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 1040,
+     "coef": 0,
+     "costCut": 1.5,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 1200,
+     "coef": 0,
+     "costCut": 2,
+     "muzin": 0,
+     "tr": 3
     }
    ],
    "xskill": 0
