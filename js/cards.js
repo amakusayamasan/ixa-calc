@@ -134,7 +134,8 @@ function slotEff(i) {
 function effT(c, t) {
   if (!t) return t;
   if (!muzinVoid(c, t.tr)) return t;
-  return { ...t, statBuff: 1, totalBuff: 1, mulNormal: 1, mulLimit: 1, cut: null, sadd: null, tmax: null };
+  /* 兵数を陣形内の最大に揃える効果は、兵数加算と同じく無尽部隊で無尽がなくても効く */
+  return { ...t, statBuff: 1, totalBuff: 1, mulNormal: 1, mulLimit: 1, cut: null, sadd: null };
 }
 /* バフ
    ・所属時:そのカード(カードNoが同じ武将。傑以外も登録できる)が部隊長・小隊長のどこかの枠にいれば自動でかかる
