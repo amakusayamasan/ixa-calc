@@ -168,15 +168,16 @@ function slotMul(i, t, raw) {
 
 /* ---------- コスト減(自合流使用コスト) ----------
    部隊のコスト合計(武将マスタの武将コスト)から、部隊内のスキル(初期・追加・極限)の「コスト減」を引いたものが自合流使用コスト。
-   ①スキルを付けた武将のコスト分 ②決めた数値 ③武将のコスト分(上限あり)。①は同じ名前のスキルなら1人分だけ、②③は重複する。無尽を持つスキルも無尽1につき0.5減らす(MUZIN_CUT)。①→②の順に引き、0より下がらない(引ける合計は部隊のコスト合計まで) */
+   ①スキルを付けた武将のコスト分 ②決めた数値 ③武将のコスト分(上限あり)。①は同じ名前のスキルなら1人分だけで、同じ武将のコストは1回だけ外せる。②③は重複する。無尽を持つスキルも無尽1につき0.5減らす(MUZIN_CUT)。①→②の順に引き、0より下がらない(引ける合計は部隊のコスト合計まで) */
 const MUZIN_CUT = 0.5;
 function costCut(drop = dupDropped()) {
   let total = 0,
     cut = 0;
   if (!form) return { total, cut, left: 0 };
-  /* コスト減①は、同じ名前のスキル同士は重複しない(いちばん大きく減る1人分だけ)。名前が違えばすべて足す */
-  const best = new Map();
-  const add = (name, v) => best.set(name, Math.max(best.get(name) ?? 0, v));
+  /* コスト減①(武将のコスト分):同じ名前のスキルは部隊で1人分だけ、1人の武将のコストも1回だけ外せる。
+     名前ごとに外す武将を選び(同じ武将は選ばない)、外せるコストがいちばん大きくなる組み合わせにする */
+  const holders = new Map();
+  const add = (name, i, cost) => holders.set(name, [...(holders.get(name) || []), { i, cost }]);
   form.slots.forEach((s, i) => {
     const c = M.cards.get(s.card);
     if (!c) return;
@@ -188,7 +189,7 @@ function costCut(drop = dupDropped()) {
     if (t && !t.loOff && !drop.has(i + ':init')) {
       if (t.cut)
         t.cut.self
-          ? add(c.initName, cost)
+          ? add(c.initName, i, cost)
           : (cut += t.cut.cap != null ? Math.min(cost, N(t.cut.cap)) : N(t.cut.v));
       /* 無尽:無尽1につきコスト0.5減 */
       cut += MUZIN_CUT * cardMuzin(c, s.tr);
@@ -201,13 +202,25 @@ function costCut(drop = dupDropped()) {
       if (effsOf(d).cut) {
         const v = amount(cutByOf(d), N(trsOf(d).find(x => N(x.tr) === N(sel.tr))?.costCut));
         /* ②決めた数値・③上限ありは同じ名前でも重複する(付けた武将ごとに足す) */
-        cutByOf(d) === 'self' ? add(d.name, v) : (cut += v);
+        cutByOf(d) === 'self' ? add(d.name, i, cost) : (cut += v);
       }
     }
   });
-  for (const v of best.values()) cut += v;
+  cut += bestSelfCut([...holders.values()]);
   cut = Math.min(Math.max(cut, 0), total);
   return { total, cut, left: total - cut };
+}
+/* ①の組み合わせ:groups は名前ごとの付けた武将の一覧。名前ごとに1人(か0人)を、同じ武将が重ならないように選ぶ */
+function bestSelfCut(groups, used = new Set(), g = 0) {
+  if (g >= groups.length) return 0;
+  let best = bestSelfCut(groups, used, g + 1);
+  for (const h of groups[g]) {
+    if (used.has(h.i)) continue;
+    used.add(h.i);
+    best = Math.max(best, h.cost + bestSelfCut(groups, used, g + 1));
+    used.delete(h.i);
+  }
+  return best;
 }
 /* 枠 j の兵士攻撃力(防御力)に足す値:初期スキルの「兵士攻撃力加算」× コスト減の合計。
    対象は兵科・兵種(「自身のもつ兵種」はスキルを持つ武将と同じ兵種) */
