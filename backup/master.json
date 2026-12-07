@@ -7340,6 +7340,70 @@
     }
    ],
    "xskill": 0
+  },
+  "smxbz9mrak5sm": {
+   "coefBy": "people",
+   "cutBy": "cap",
+   "effs": {
+    "cut": true
+   },
+   "init": 0,
+   "muzin": 0,
+   "name": "雄武英略",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃",
+   "trs": [
+    {
+     "base": 550,
+     "coef": 0,
+     "costCut": 3,
+     "fukutsu": 2,
+     "muzin": 0,
+     "tr": 0
+    },
+    {
+     "base": 610,
+     "coef": 0,
+     "costCut": 3.5,
+     "fukutsu": 2,
+     "muzin": 0,
+     "tr": 1
+    },
+    {
+     "base": 750,
+     "coef": 0,
+     "costCut": 4,
+     "fukutsu": 2,
+     "muzin": 0,
+     "tr": 2
+    },
+    {
+     "base": 1020,
+     "coef": 0,
+     "costCut": 4.5,
+     "fukutsu": 2,
+     "muzin": 0,
+     "tr": 3
+    },
+    {
+     "base": 1380,
+     "coef": 0,
+     "costCut": 5,
+     "fukutsu": 2,
+     "muzin": 0,
+     "tr": 4
+    },
+    {
+     "base": 1790,
+     "coef": 0,
+     "costCut": 5.5,
+     "fukutsu": 2,
+     "muzin": 0,
+     "tr": 5
+    }
+   ],
+   "xskill": 0
   }
  },
  "soldiers": {
