@@ -406,6 +406,7 @@ async function ocrRead(src, onStep = () => {}) {
         ocrIsX(img, card[j + 1]),
       ),
       tr: trOf(ts),
+      band: card[j + 1],
     }));
     slots.push({
       kana: kanas.reduce((a, t) => (t.length > a.length ? t : a), ''),
@@ -423,7 +424,92 @@ async function ocrRead(src, onStep = () => {}) {
       lim: sk[2] || none,
     });
   }
+  ocrShareSame(img, slots);
   return slots;
+}
+/* 帯の濃淡(文字の部分) */
+function ocrBandGray(img, [x, y, w, h]) {
+  const W = img.width,
+    g = new Float32Array(w * h);
+  for (let yy = 0; yy < h; yy++)
+    for (let xx = 0; xx < w; xx++) {
+      const p = ((y + yy) * W + x + xx) * 4;
+      g[yy * w + xx] = ocrGray(img.data[p], img.data[p + 1], img.data[p + 2]);
+    }
+  return { g, w, h };
+}
+/* 2本の帯の、スキル名の部分の似ている度合い(正規化相互相関。左右・上下に少しずらして一番合うところ) */
+function ocrBandSim(A, B) {
+  const h = Math.min(A.h, B.h) - 2,
+    x0 = Math.round(1.5 * A.h),
+    W = Math.round(4 * A.h),
+    sh = Math.round(0.8 * A.h);
+  if (h < 6 || x0 + W > A.w) return 0;
+  let best = -1;
+  for (let s = -sh; s <= sh; s++) {
+    if (x0 + s < 0 || x0 + s + W > B.w) continue;
+    for (let dy = -1; dy <= 1; dy++) {
+      let sa = 0,
+        sb = 0,
+        n = 0;
+      for (let yy = 0; yy < h; yy++)
+        for (let xx = 0; xx < W; xx++) {
+          sa += A.g[(yy + 1) * A.w + x0 + xx];
+          sb += B.g[Math.min(B.h - 1, Math.max(0, yy + 1 + dy)) * B.w + x0 + s + xx];
+          n++;
+        }
+      const ma = sa / n,
+        mb = sb / n;
+      let ab = 0,
+        aa = 0,
+        bb = 0;
+      for (let yy = 0; yy < h; yy++)
+        for (let xx = 0; xx < W; xx++) {
+          const a = A.g[(yy + 1) * A.w + x0 + xx] - ma,
+            b = B.g[Math.min(B.h - 1, Math.max(0, yy + 1 + dy)) * B.w + x0 + s + xx] - mb;
+          ab += a * b;
+          aa += a * a;
+          bb += b * b;
+        }
+      if (aa && bb) best = Math.max(best, ab / Math.sqrt(aa * bb));
+    }
+  }
+  return best;
+}
+/* 同じスキルの帯は絵がほぼ同じ。0.85以上似ている帯どうしを同じスキルのグループにまとめ、
+   グループの中にはっきり読めた帯があればそのスキル、なければ全員の読み取りを足し合わせて一番合うスキルを入れる。
+   (もらったスクショでは、別のスキル同士はいちばん似ていても0.77) */
+const OCR_SAME = 0.85;
+function ocrShareSame(img, slots) {
+  const items = slots.flatMap(r => ['s1', 's2', 'lim'].map(k => r[k]).filter(x => x.band));
+  const grays = items.map(x => ocrBandGray(img, x.band));
+  /* つながっている帯をまとめる */
+  const root = items.map((_, i) => i);
+  const find = i => (root[i] === i ? i : (root[i] = find(root[i])));
+  for (let a = 0; a < items.length; a++)
+    for (let b = a + 1; b < items.length; b++)
+      if (items[a].x === items[b].x && find(a) !== find(b) && ocrBandSim(grays[a], grays[b]) >= OCR_SAME)
+        root[find(a)] = find(b);
+  const groups = new Map();
+  items.forEach((x, i) => groups.set(find(i), [...(groups.get(find(i)) || []), x]));
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    const sure = g.filter(x => ocrSure(x.list)).sort((a, b) => b.list[0].score - a.list[0].score)[0];
+    let id, score;
+    if (sure) [id, score] = [sure.list[0].id, Math.max(sure.list[0].score, 0.6)];
+    else {
+      /* 候補ごとに全員の近さを足す */
+      const sum = new Map();
+      for (const x of g) for (const c of x.list) sum.set(c.id, (sum.get(c.id) || 0) + c.score);
+      [id] = [...sum].sort((a, b) => b[1] - a[1])[0] || [];
+      score = Math.max(0, ...g.map(x => x.list.find(c => c.id === id)?.score ?? 0));
+    }
+    if (!id) continue;
+    for (const x of g) {
+      x.list = [{ ...(x.list.find(c => c.id === id) || {}), id, score }, ...x.list.filter(c => c.id !== id)];
+      x.same = g.length;
+    }
+  }
 }
 
 /* 今の部隊タイプ(攻撃部隊・防御部隊のタブ)で使える武将・スキルだけにする */
