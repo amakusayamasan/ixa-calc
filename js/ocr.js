@@ -407,9 +407,17 @@ async function ocrRead(src, onStep = () => {}) {
       ),
       tr: trOf(ts),
       band: card[j + 1],
+      /* 読み取った文字(表に小さく出す) */
+      read: ts.map(t => t.name).filter(Boolean),
     }));
     slots.push({
-      kana: kanas.reduce((a, t) => (t.length > a.length ? t : a), ''),
+      /* 表示用の名前:どれかの武将の読みにいちばん近い読み取り */
+      kana: kanas
+        .map(t => [
+          t,
+          Math.max(0, ...[...M.cards.values()].map(c => (c.kana ? ocrRatio(ocrKana(c.kana), t) : 0))),
+        ])
+        .reduce((a, b) => (b[1] > a[1] ? b : a), ['', -1])[0],
       /* 読み取った固有スキル名(漢字のいちばん多いもの。登録されていない武将の案内に使う) */
       initText: reads[0]
         .map(t => t.name)
@@ -515,6 +523,11 @@ function ocrShareSame(img, slots) {
 /* 今の部隊タイプ(攻撃部隊・防御部隊のタブ)で使える武将・スキルだけにする */
 const ocrList = (x, k, m = mode) =>
   x.list.filter(c => ocrForMode((k === 'card' ? M.cards : M.skills).get(c.id), m));
+/* 読み取った文字(違っていたときに原因を調べやすいように) */
+function ocrReadNote(r, k) {
+  const t = k === 'card' ? [r.kana, r.initText].filter(Boolean) : [...new Set(r[k].read || [])];
+  return t.length ? `<small class="ocrread">読み取り: ${esc(t.join(' / '))}</small>` : '';
+}
 /* ---------- 画面 ---------- */
 const ocr = { open: false, busy: false, msg: '', res: null, pick: null };
 const OCR_KEYS = [
@@ -581,7 +594,7 @@ function renderOcr() {
                 )
               : !(sel.id && sel.id === x.list[0]?.id && ocrSure(x.list)));
           return `<td class="${low ? 'ocrlow' : ''}"><select data-ocr-i="${i}" data-ocr-k="${k}" aria-label="${SLOT_NAMES[i]}の${OCR_KEYS.find(([kk]) => kk === k)[1]}"><option value="">(入れない)</option>${opts}</select>
-            ${sel.id && d ? `<select data-ocr-i="${i}" data-ocr-k="${k}" data-ocr-tr="1" aria-label="TR">${ocrTrOpts(d, sel.tr, k === 'card')}</select>` : ''}</td>`;
+            ${sel.id && d ? `<select data-ocr-i="${i}" data-ocr-k="${k}" data-ocr-tr="1" aria-label="TR">${ocrTrOpts(d, sel.tr, k === 'card')}</select>` : ''}${ocrReadNote(r, k)}</td>`;
         }).join('');
         return `<tr><th>${esc(SLOT_NAMES[i])}</th>${cells}</tr>`;
       })
