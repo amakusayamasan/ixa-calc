@@ -231,6 +231,32 @@ function ocrBandImages(src, [x, y, w, h]) {
 
 /* ---------- 文字の照らし合わせ ---------- */
 /* difflib の SequenceMatcher と同じ考え方(共通部分の長さ × 2 ÷ 長さの合計) */
+/* 形が似ていて読み間違えやすい字(左がスキル名の字、右が読み間違えた字)。同じ字として数える */
+const OCR_LOOK = {
+  闘: '関閔闊閲聞闇鬪',
+  覇: '難霸羈覊',
+  統: '続純',
+  帥: '師帰',
+  賁: '貢責費',
+  焔: '烙陥',
+  煌: '惶',
+  侵: '浸',
+  蝕: '触飾',
+  穿: '窄',
+  奏: '秦泰',
+  烈: '列',
+  慈: '茲',
+  雨: '両',
+  軍: '車',
+  威: '成咸',
+  弦: '絃',
+  勇: '男',
+  轟: '轄',
+  閃: '関閔',
+  衝: '衡',
+  歸: '帰',
+};
+const ocrEq = (a, b) => a === b || !!OCR_LOOK[a]?.includes(b) || !!OCR_LOOK[b]?.includes(a);
 function ocrRatio(a, b) {
   const A = [...a],
     B = [...b];
@@ -242,7 +268,7 @@ function ocrRatio(a, b) {
     for (let i = a0; i < a1; i++)
       for (let j = b0; j < b1; j++) {
         let k = 0;
-        while (i + k < a1 && j + k < b1 && A[i + k] === B[j + k]) k++;
+        while (i + k < a1 && j + k < b1 && ocrEq(A[i + k], B[j + k])) k++;
         if (k > best) [best, bi, bj] = [k, i, j];
       }
     return best ? best + match(a0, bi, b0, bj) + match(bi + best, a1, bj + best, b1) : 0;
@@ -253,8 +279,8 @@ function ocrRatio(a, b) {
 function ocrScore(n, t) {
   if (!t || !n) return 0;
   const sn = new Set(n),
-    st = new Set(t);
-  const over = [...sn].filter(c => st.has(c)).length / sn.size;
+    st = [...new Set(t)];
+  const over = [...sn].filter(c => st.some(x => ocrEq(c, x))).length / sn.size;
   return Math.max(ocrRatio(n, t), over * 0.9);
 }
 /* 読み取った文字から、スキル名の部分と TR を分ける。「LV10 鍛錬可能」のような鍛錬前はTR0 */
