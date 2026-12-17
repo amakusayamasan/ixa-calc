@@ -513,12 +513,23 @@ async function ocrRun(file) {
 /* 今の部隊タイプの候補から、最初に入れるものを決める */
 function ocrMakePick() {
   ocr.pickMode = mode;
-  ocr.pick = ocr.res.map(r =>
+  /* 同じ名前の武将は1部隊に1人だけ。自信の高い枠から順に決め、使った名前の武将は飛ばす */
+  const cardOf = [],
+    usedName = new Set();
+  ocr.res
+    .map((r, i) => ({ i, list: ocrList(r.card, 'card') }))
+    .sort((a, b) => (b.list[0]?.score ?? 0) - (a.list[0]?.score ?? 0))
+    .forEach(({ i, list }) => {
+      const c = list.find(c => !usedName.has(M.cards.get(c.id)?.name)) || list[0];
+      cardOf[i] = c?.id || '';
+      if (c) usedName.add(M.cards.get(c.id)?.name);
+    });
+  ocr.pick = ocr.res.map((r, i) =>
     Object.fromEntries(
       OCR_KEYS.map(([k]) => {
         const x = { ...r[k], list: ocrList(r[k], k) },
           /* いちばん近い候補を入れる(自信がなければ色を付けて知らせる) */
-          id = x.list[0]?.id || '';
+          id = k === 'card' ? cardOf[i] : x.list[0]?.id || '';
         const d = id && (k === 'card' ? cardV(M.cards.get(id)) : M.skills.get(id));
         const tr = !d
           ? 0
