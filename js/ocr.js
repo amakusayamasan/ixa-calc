@@ -92,6 +92,31 @@ function ocrCards(img) {
     }
   }
   if (!out.length) return out;
+  /* 傑のカードは追加スキルがなく、帯は初期スキルの1本だけ。ほかのカードの初期スキルと同じ高さにあって、
+     まだどのカードにも入っていない列の帯を、傑のカードとして拾う */
+  const used = new Set(out.flat());
+  /* 比べる相手は、部隊長(いちばん上のカード)以外。部隊長しかいなければ部隊長 */
+  const top0 = out.reduce((a, c) => (c[0][1] < a[0][1] ? c : a));
+  const rowCards = out.length > 1 ? out.filter(c => c !== top0) : out;
+  for (const { list } of cols) {
+    const b = list.find(
+      b =>
+        !used.has(b) &&
+        /* 傑は経験値の行がないぶん、少し上にある */
+        rowCards.some(
+          c =>
+            Math.abs(c[0][1] - b[1]) <= c[0][3] * 2.5 &&
+            Math.abs(c[0][2] - b[2]) < c[0][2] * 0.2 &&
+            Math.abs(c[0][3] - b[3]) <= c[0][3] * 0.3,
+        ) &&
+        /* 同じ列・同じ段にほかのカードがない */
+        !out.some(c => Math.abs(c[0][0] - b[0]) < 15 && Math.abs(c[0][1] - b[1]) < c[0][3] * 5),
+    );
+    if (b) {
+      out.push([b]);
+      used.add(b);
+    }
+  }
   const top = out.reduce((a, c) => (c[0][1] < a[0][1] ? c : a));
   return [top, ...out.filter(c => c !== top).sort((a, b) => a[0][0] - b[0][0])].slice(0, 4);
 }
@@ -316,8 +341,10 @@ async function ocrRead(src, onStep = () => {}) {
   const cards = ocrCards(img);
   if (!cards.length)
     throw new Error('カードのスキル欄が見つかりませんでした。「カード裏面」の画面か確認してください');
-  const HEAD_K = [2.8, 3.2, 3.6, 4.0];
-  const total = cards.length * (12 + HEAD_K.length);
+  /* 名前の欄の位置(初期スキルの帯の高さの何倍上か)。傑は経験値の行がないので近い */
+  const HEAD_K = [2.8, 3.2, 3.6, 4.0],
+    HEAD_K_J = [1.3, 1.6, 1.9, 2.2];
+  const total = cards.reduce((a, c) => a + c.length * 3 + HEAD_K.length, 0);
   let done = 0;
   const step = () => onStep(++done, total);
   await ocrWorker();
@@ -336,7 +363,7 @@ async function ocrRead(src, onStep = () => {}) {
     /* 名前の欄(初期スキルの帯の上)。上下にずらして読み、かなのいちばん多い結果を使う */
     const [x, y, w, h] = card[0];
     const kanas = [];
-    for (const k of HEAD_K) {
+    for (const k of card.length === 1 ? HEAD_K_J : HEAD_K) {
       const top = Math.round(y - h * k);
       if (top >= 0) {
         const t = ocrKana(
@@ -353,6 +380,8 @@ async function ocrRead(src, onStep = () => {}) {
       kanas,
       reads[0].map(t => t.name),
     );
+    /* 傑(帯が初期スキルだけ)は追加・極限スキルなし */
+    const none = { list: [], tr: 0 };
     const sk = reads.slice(1).map((ts, j) => ({
       list: ocrSkillRank(
         ts.map(t => t.name),
@@ -363,9 +392,9 @@ async function ocrRead(src, onStep = () => {}) {
     slots.push({
       kana: kanas.reduce((a, t) => (t.length > a.length ? t : a), ''),
       card: { list: cardList, tr: trOf(reads[0]) },
-      s1: sk[0],
-      s2: sk[1],
-      lim: sk[2],
+      s1: sk[0] || none,
+      s2: sk[1] || none,
+      lim: sk[2] || none,
     });
   }
   return slots;
@@ -414,10 +443,12 @@ function renderOcr() {
           const opts = `<optgroup label="候補">${top.map(opt).join('')}</optgroup><optgroup label="ほか(名前順)">${rest.map(opt).join('')}</optgroup>`;
           const d = k === 'card' ? cardV(M.cards.get(sel.id)) : M.skills.get(sel.id);
           const low =
+            x.list.length > 0 &&
             ocrLowOf(
               k,
               x.list.find(c => c.id === sel.id),
-            ) && !sel.touched;
+            ) &&
+            !sel.touched;
           return `<td class="${low ? 'ocrlow' : ''}"><select data-ocr-i="${i}" data-ocr-k="${k}" aria-label="${SLOT_NAMES[i]}の${OCR_KEYS.find(([kk]) => kk === k)[1]}"><option value="">(入れない)</option>${opts}</select>
             ${sel.id && d ? `<select data-ocr-i="${i}" data-ocr-k="${k}" data-ocr-tr="1" aria-label="TR">${ocrTrOpts(d, sel.tr, k === 'card')}</select>` : ''}</td>`;
         }).join('');
