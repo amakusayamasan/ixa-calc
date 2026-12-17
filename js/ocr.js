@@ -479,7 +479,7 @@ function renderOcr() {
       })
       .join('');
     body = `<p class="note">${MD().label}で使う武将・スキル(「${MD().side}」「攻撃・防御」)から選んでいます。攻撃・防御はタブを切り替えてから読み込んでください。</p><div class="ocrtable"><table><thead><tr><th></th>${OCR_KEYS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="note">色の付いた欄は読み取りに自信がないところです。スキルは空欄にしてあるので、候補から選んでください(入れないままでも反映できます)。兵種は変わりません。</p>
+      <p class="note">色の付いた欄は読み取りに自信がないところです。違っていたら候補から選び直してください。兵種は変わりません。</p>
       <div class="bulkfoot">${button('部隊に反映する', 'id="ocrApply"')}${button('読み直す', 'id="ocrAgain"', 'btn ghost')}${button('閉じる', 'id="ocrClose"', 'btn ghost')}<span class="note" aria-live="polite">${esc(ocr.msg)}</span></div>`;
   } else
     body = `<p class="note">IXAの部隊画面で「カード裏面」を表示してスクショを撮り、ここで選ぶか、Ctrl+V で貼り付けてください。武将・追加スキル・極限スキル・TRを読み取ります(兵種は読み取れません)。<br>カードの文字が大きいほどよく読めます(スマホのスクショか、PCなら画面を拡大して撮るのがおすすめです)。初回は文字認識のデータ(十数MB)を読み込むので、少し時間がかかります。</p>
@@ -517,8 +517,8 @@ function ocrMakePick() {
     Object.fromEntries(
       OCR_KEYS.map(([k]) => {
         const x = { ...r[k], list: ocrList(r[k], k) },
-          /* スキルは自信がなければ入れない(候補から選んでもらう)。武将は名前と初期スキルで決まるので入れる */
-          id = k !== 'card' && !x.x && !ocrSure(x.list) ? '' : x.list[0]?.id || '';
+          /* いちばん近い候補を入れる(自信がなければ色を付けて知らせる) */
+          id = x.list[0]?.id || '';
         const d = id && (k === 'card' ? cardV(M.cards.get(id)) : M.skills.get(id));
         const tr = !d
           ? 0
