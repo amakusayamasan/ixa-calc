@@ -224,6 +224,22 @@
    "side": "防御",
    "troops": 2400
   },
+  "n1202_irew": {
+   "baseDef": 1230,
+   "baseStat": 1260,
+   "cost": 5.5,
+   "growth": 69,
+   "growthDef": 45,
+   "hime": 0,
+   "initName": "蛇神咆哮",
+   "kana": "さいとうどうさん",
+   "kengou": 0,
+   "name": "斎藤道三",
+   "no": 1202,
+   "rarity": "覇・天",
+   "side": "攻撃",
+   "troops": 5100
+  },
   "n1215_l1gz": {
    "baseDef": 1270,
    "baseStat": 1240,
@@ -7716,6 +7732,82 @@
      "tbCoef": 12.5,
      "totalBuff": 0,
      "tr": 5
+    }
+   ],
+   "xskill": 0
+  },
+  "smxrogwgfhcjc": {
+   "coefBy": "people",
+   "effs": {
+    "cut": false,
+    "dup": false,
+    "enemy": false,
+    "fukutsu": false,
+    "hisho": false,
+    "leader": false,
+    "mul": true,
+    "muzin": false,
+    "sadd": false,
+    "self": false,
+    "speed": false,
+    "split": false,
+    "stat": false,
+    "takuetsu": false,
+    "tmax": false,
+    "total": false,
+    "troop": false
+   },
+   "init": 1,
+   "mulBy": "fixed",
+   "muzin": 0,
+   "name": "蛇神咆哮",
+   "noAdd": 1,
+   "noMimic": 1,
+   "side": "攻撃",
+   "tbBy": "fixed",
+   "trs": [
+    {
+     "base": 240,
+     "coef": 0,
+     "mulLimit": 3.5,
+     "mulNormal": 1,
+     "tr": 0
+    }
+   ],
+   "xskill": 0
+  },
+  "smxromtw5b1ic": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "破邪轟砲",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "攻撃・防御",
+   "trs": [
+    {
+     "base": 200,
+     "coef": 0,
+     "muzin": 0,
+     "tr": 0
+    }
+   ],
+   "xskill": 0
+  },
+  "smxromu0zvyxw": {
+   "coefBy": "people",
+   "init": 0,
+   "muzin": 0,
+   "name": "飛炎剣風",
+   "noAdd": 0,
+   "onlyTo": "all",
+   "side": "防御",
+   "trs": [
+    {
+     "base": 96,
+     "coef": 6.72,
+     "muzin": 0,
+     "tr": 0
     }
    ],
    "xskill": 0
