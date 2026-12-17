@@ -319,14 +319,16 @@ function ocrCardRank(kanas, initTexts) {
   }
   return out.sort((a, b) => b.score - a.score);
 }
-/* 付与できて、今の部隊タイプで使えるスキル */
-const ocrSkillPool = () =>
-  [...M.skills].filter(([, d]) => toFlag(d.noAdd) !== 1 && forMode(d)).map(([id]) => id);
-/* スキルの候補(付与できるスキル。今の部隊タイプで使えるもの)。x:帯の印がXなら Xスキルだけ、そうでなければXスキル以外 */
+/* 部隊タイプ m で使えるか(反対側だけのスキルは使えない) */
+const ocrForMode = (d, m) => !!d && skillSide(d) !== MODES[m].opp;
+/* 付与できて、部隊タイプ m で使えるスキル */
+const ocrSkillPool = m =>
+  [...M.skills].filter(([, d]) => toFlag(d.noAdd) !== 1 && ocrForMode(d, m)).map(([id]) => id);
+/* スキルの候補(付与できるスキル。攻撃・防御はあとで絞る)。x:帯の印がXなら Xスキルだけ、そうでなければXスキル以外 */
 function ocrSkillRank(texts, x) {
   const out = [];
   for (const [id, d] of M.skills) {
-    if (toFlag(d.noAdd) === 1 || !forMode(d) || isX(d) !== x) continue;
+    if (toFlag(d.noAdd) === 1 || isX(d) !== x) continue;
     out.push({ id, score: Math.max(0, ...texts.map(t => ocrScore(String(d.name), t))) });
   }
   return out.sort((a, b) => b.score - a.score);
@@ -402,6 +404,9 @@ async function ocrRead(src, onStep = () => {}) {
   return slots;
 }
 
+/* 今の部隊タイプ(攻撃部隊・防御部隊のタブ)で使える武将・スキルだけにする */
+const ocrList = (x, k, m = mode) =>
+  x.list.filter(c => ocrForMode((k === 'card' ? M.cards : M.skills).get(c.id), m));
 /* ---------- 画面 ---------- */
 const ocr = { open: false, busy: false, msg: '', res: null, pick: null };
 const OCR_KEYS = [
@@ -433,10 +438,12 @@ function renderOcr() {
   if (!ocr.open) return;
   let body = '';
   if (ocr.res) {
+    /* 読み込んだあとでタブを切り替えたら、その部隊タイプで選び直す */
+    if (ocr.pickMode !== mode) ocrMakePick();
     const rows = ocr.res
       .map((r, i) => {
         const cells = OCR_KEYS.map(([k]) => {
-          const x = r[k],
+          const x = { ...r[k], list: ocrList(r[k], k) },
             sel = ocr.pick[i][k];
           const coll = k === 'card' ? M.cards : M.skills;
           const label = id =>
@@ -446,25 +453,32 @@ function renderOcr() {
             `<option value="${esc(id)}"${id === sel.id ? ' selected' : ''}>${label(id)}</option>`;
           const top = x.list.slice(0, 6).map(c => c.id);
           /* 候補に正解がないときのため、残りも名前順で選べるようにする */
-          const rest = (k === 'card' ? [...M.cards.keys()] : ocrSkillPool())
+          const rest = (
+            k === 'card'
+              ? [...M.cards].filter(([, c]) => ocrForMode(c, mode)).map(([id]) => id)
+              : ocrSkillPool(mode)
+          )
             .filter(id => !top.includes(id))
             .sort((a, b) => String(coll.get(a)?.name).localeCompare(String(coll.get(b)?.name), 'ja'));
           const opts = `<optgroup label="候補">${top.map(opt).join('')}</optgroup><optgroup label="ほか(名前順)">${rest.map(opt).join('')}</optgroup>`;
           const d = k === 'card' ? cardV(M.cards.get(sel.id)) : M.skills.get(sel.id);
+          /* 色を付ける:武将は点数が低いとき、スキルは自動で入れる基準(ocrSure)を満たして1番目の候補が入っていないとき */
           const low =
             x.list.length > 0 &&
-            ocrLowOf(
-              k,
-              x.list.find(c => c.id === sel.id),
-            ) &&
-            !sel.touched;
+            !sel.touched &&
+            (k === 'card'
+              ? ocrLowOf(
+                  k,
+                  x.list.find(c => c.id === sel.id),
+                )
+              : !(sel.id && sel.id === x.list[0]?.id && ocrSure(x.list)));
           return `<td class="${low ? 'ocrlow' : ''}"><select data-ocr-i="${i}" data-ocr-k="${k}" aria-label="${SLOT_NAMES[i]}の${OCR_KEYS.find(([kk]) => kk === k)[1]}"><option value="">(入れない)</option>${opts}</select>
             ${sel.id && d ? `<select data-ocr-i="${i}" data-ocr-k="${k}" data-ocr-tr="1" aria-label="TR">${ocrTrOpts(d, sel.tr, k === 'card')}</select>` : ''}</td>`;
         }).join('');
         return `<tr><th>${esc(SLOT_NAMES[i])}</th>${cells}</tr>`;
       })
       .join('');
-    body = `<div class="ocrtable"><table><thead><tr><th></th>${OCR_KEYS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+    body = `<p class="note">${MD().label}で使う武将・スキル(「${MD().side}」「攻撃・防御」)から選んでいます。攻撃・防御はタブを切り替えてから読み込んでください。</p><div class="ocrtable"><table><thead><tr><th></th>${OCR_KEYS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
       <p class="note">色の付いた欄は読み取りに自信がないところです。スキルは空欄にしてあるので、候補から選んでください(入れないままでも反映できます)。兵種は変わりません。</p>
       <div class="bulkfoot">${button('部隊に反映する', 'id="ocrApply"')}${button('読み直す', 'id="ocrAgain"', 'btn ghost')}${button('閉じる', 'id="ocrClose"', 'btn ghost')}<span class="note" aria-live="polite">${esc(ocr.msg)}</span></div>`;
   } else
@@ -488,30 +502,35 @@ async function ocrRun(file) {
     say('文字認識を準備中…(初回は時間がかかります)');
     const res = await ocrRead(bmp, (n, all) => say(`読み取り中… ${Math.round((n / all) * 100)}%`));
     ocr.res = res;
-    ocr.pick = res.map(r =>
-      Object.fromEntries(
-        OCR_KEYS.map(([k]) => {
-          const x = r[k],
-            /* スキルは自信がなければ入れない(候補から選んでもらう)。武将は名前と初期スキルで決まるので入れる */
-            id = k !== 'card' && !x.x && !ocrSure(x.list) ? '' : x.list[0]?.id || '';
-          const d = id && (k === 'card' ? cardV(M.cards.get(id)) : M.skills.get(id));
-          const tr = !d
-            ? 0
-            : k === 'card'
-              ? trEntry(d, x.tr)
-                ? N(x.tr)
-                : N(trsOf(d).at(-1)?.tr)
-              : fitTr(d, x.tr);
-          return [k, { id, tr }];
-        }),
-      ),
-    );
+    ocrMakePick();
     ocr.msg = '';
   } catch (e) {
     ocr.msg = e.message || String(e);
   }
   ocr.busy = false;
   renderOcr();
+}
+/* 今の部隊タイプの候補から、最初に入れるものを決める */
+function ocrMakePick() {
+  ocr.pickMode = mode;
+  ocr.pick = ocr.res.map(r =>
+    Object.fromEntries(
+      OCR_KEYS.map(([k]) => {
+        const x = { ...r[k], list: ocrList(r[k], k) },
+          /* スキルは自信がなければ入れない(候補から選んでもらう)。武将は名前と初期スキルで決まるので入れる */
+          id = k !== 'card' && !x.x && !ocrSure(x.list) ? '' : x.list[0]?.id || '';
+        const d = id && (k === 'card' ? cardV(M.cards.get(id)) : M.skills.get(id));
+        const tr = !d
+          ? 0
+          : k === 'card'
+            ? trEntry(d, x.tr)
+              ? N(x.tr)
+              : N(trsOf(d).at(-1)?.tr)
+            : fitTr(d, x.tr);
+        return [k, { id, tr }];
+      }),
+    ),
+  );
 }
 function ocrApply() {
   if (!form || !ocr.pick) return;
@@ -567,4 +586,8 @@ document.addEventListener('paste', e => {
     e.preventDefault();
     ocrRun(f);
   }
+});
+/* 攻撃部隊・防御部隊のタブを切り替えたら、読み取り結果をその部隊タイプで出し直す */
+document.addEventListener('click', e => {
+  if (ocr.open && e.target.closest('[data-mode]')) setTimeout(renderOcr);
 });
