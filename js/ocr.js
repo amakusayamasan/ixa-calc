@@ -411,6 +411,13 @@ const OCR_KEYS = [
 /* 自信が低いとみなす境目(武将は 読み+初期スキル の合計、スキルは近さ) */
 const OCR_LOW = { card: 1.0, skill: 0.55 };
 const ocrLowOf = (k, x) => !x || x.score < (k === 'card' ? OCR_LOW.card : OCR_LOW.skill);
+/* スキルを最初から入れてよいか:近さが0.5以上、または0.3以上で2番目の候補より0.1以上離れている。
+   (もらったスクショ7枚で、これより下だと外れが混じる) */
+const ocrSure = list => {
+  const a = list[0]?.score ?? 0,
+    b = list[1]?.score ?? 0;
+  return a >= 0.5 || (a >= 0.3 && a - b >= 0.1);
+};
 function ocrTrOpts(d, tr, card) {
   const t = card ? trsOf(d) : attachTrs(d);
   return t
@@ -456,7 +463,7 @@ function renderOcr() {
       })
       .join('');
     body = `<div class="ocrtable"><table><thead><tr><th></th>${OCR_KEYS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="note">色の付いた欄は読み取りに自信がないところです。違っていたら選び直してください。兵種は変わりません。</p>
+      <p class="note">色の付いた欄は読み取りに自信がないところです。スキルは空欄にしてあるので、候補から選んでください(入れないままでも反映できます)。兵種は変わりません。</p>
       <div class="bulkfoot">${button('部隊に反映する', 'id="ocrApply"')}${button('読み直す', 'id="ocrAgain"', 'btn ghost')}${button('閉じる', 'id="ocrClose"', 'btn ghost')}<span class="note" aria-live="polite">${esc(ocr.msg)}</span></div>`;
   } else
     body = `<p class="note">IXAの部隊画面で「カード裏面」を表示してスクショを撮り、ここで選ぶか、Ctrl+V で貼り付けてください。武将・追加スキル・極限スキル・TRを読み取ります(兵種は読み取れません)。<br>カードの文字が大きいほどよく読めます(スマホのスクショか、PCなら画面を拡大して撮るのがおすすめです)。初回は文字認識のデータ(十数MB)を読み込むので、少し時間がかかります。</p>
@@ -483,7 +490,8 @@ async function ocrRun(file) {
       Object.fromEntries(
         OCR_KEYS.map(([k]) => {
           const x = r[k],
-            id = x.list[0]?.id || '';
+            /* スキルは自信がなければ入れない(候補から選んでもらう)。武将は名前と初期スキルで決まるので入れる */
+            id = k !== 'card' && !ocrSure(x.list) ? '' : x.list[0]?.id || '';
           const d = id && (k === 'card' ? cardV(M.cards.get(id)) : M.skills.get(id));
           const tr = !d
             ? 0
