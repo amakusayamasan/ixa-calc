@@ -1287,3 +1287,36 @@ tbody tr.editable:hover {
   flex-basis: 100%;
   margin: 0;
 }
+
+/* スクショ読み込み:読み取り結果の表。自信がない欄は黄土色の枠で知らせる */
+.ocrtable {
+  overflow-x: auto;
+  margin: 4px 0 8px;
+}
+.ocrtable table {
+  border-collapse: collapse;
+  min-width: 640px;
+}
+.ocrtable th,
+.ocrtable td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.ocrtable td select {
+  display: block;
+  max-width: 220px;
+  margin-bottom: 4px;
+}
+.ocrtable td.ocrlow {
+  background: color-mix(in srgb, var(--brass) 16%, transparent);
+  box-shadow: inset 3px 0 0 var(--brass);
+}
+label.btn {
+  cursor: pointer;
+}
+label.btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

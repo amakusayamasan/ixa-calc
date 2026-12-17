@@ -21,6 +21,7 @@ function openEditor(coll, id, kind) {
         growthDef: '',
         hime: 0,
         kengou: 0,
+        kana: '',
       },
     };
   else if (coll === 'skills')

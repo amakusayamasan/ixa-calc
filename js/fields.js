@@ -23,6 +23,7 @@ const CARD_FIELDS = [
   ['growthDef', '防御上昇率', 'number'],
   ['hime', '姫', 'check'],
   ['kengou', '剣豪', 'check'],
+  ['kana', '読み(ひらがな)', 'text'],
 ];
 const SKILL_TR = [
   ['tr', 'TR'],

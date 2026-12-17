@@ -1,0 +1,529 @@
+// スクショ読み込み:IXAの部隊画面(カード裏面)のスクショから、武将・追加スキル・極限スキル・TRを読んで部隊に入れる。
+// 使うファイル:core.js、skills.js、cards.js、calc-view.js、master.js(調べ方:node tests/deps.js)
+// 文字認識は Tesseract.js(日本語)。ボタンを押して初めて読み込む。兵種は裏面に出ないので変えない。
+/* ---------- 画像の下ごしらえ ---------- */
+const OCR_LIB = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+/* OpenCV と同じ HSV(H 0〜180、S・V 0〜255) */
+function ocrHsv(r, g, b) {
+  const v = Math.max(r, g, b),
+    mn = Math.min(r, g, b),
+    d = v - mn;
+  const s = v ? (d * 255) / v : 0;
+  let h = 0;
+  if (d) {
+    if (v === r) h = (60 * (g - b)) / d;
+    else if (v === g) h = 120 + (60 * (b - r)) / d;
+    else h = 240 + (60 * (r - g)) / d;
+    if (h < 0) h += 360;
+  }
+  return [h / 2, s, v];
+}
+/* スキル名の帯(ベージュと薄紫)の画素 */
+function ocrBandMask(img) {
+  const { width: W, height: H, data } = img,
+    m = new Uint8Array(W * H);
+  for (let p = 0; p < W * H; p++) {
+    const [h, s, v] = ocrHsv(data[p * 4], data[p * 4 + 1], data[p * 4 + 2]);
+    const beige = h >= 15 && h <= 32 && s >= 40 && s <= 140 && v >= 170;
+    const lav = h >= 115 && h <= 160 && s >= 15 && s <= 120 && v >= 150;
+    m[p] = beige || lav ? 1 : 0;
+  }
+  return m;
+}
+/* 1行の中で帯の色が長く続く区間(文字で途切れても gap までならつなぐ) */
+function ocrRuns(m, W, y, gap = 16, minLen = 110) {
+  const out = [];
+  let s = -1,
+    p = -1;
+  for (let x = 0; x < W; x++) {
+    if (!m[y * W + x]) continue;
+    if (s < 0) s = p = x;
+    else if (x - p > gap) {
+      if (p - s >= minLen) out.push([s, p]);
+      s = p = x;
+    } else p = x;
+  }
+  if (s >= 0 && p - s >= minLen) out.push([s, p]);
+  return out;
+}
+/* 帯の四角 [x, y, w, h] の一覧 */
+function ocrBanners(img) {
+  const W = img.width,
+    H = img.height,
+    m = ocrBandMask(img);
+  let open = [];
+  const done = [];
+  for (let y = 0; y < H; y++) {
+    const next = [];
+    for (const [a, b] of ocrRuns(m, W, y)) {
+      const k = open.findIndex(o => Math.min(b, o[2]) - Math.max(a, o[0]) > 50);
+      if (k >= 0) {
+        const o = open.splice(k, 1)[0];
+        next.push([Math.min(a, o[0]), o[1], Math.max(b, o[2]), y]);
+      } else next.push([a, y, b, y]);
+    }
+    /* 文字で途切れた行は3行まで待つ */
+    for (const o of open) (y - o[3] <= 3 ? next : done).push(o);
+    open = next;
+  }
+  done.push(...open);
+  return done
+    .map(([x0, y0, x1, y1]) => [x0, y0, x1 - x0, y1 - y0 + 1])
+    .filter(([, , w, h]) => h >= 9 && h <= Math.max(40, w / 6));
+}
+/* カードごとに 初期スキル・追加1・追加2・極限 の4本の帯をまとめる。
+   初期スキルの下は説明が長いので間が広く、残りの3本は詰まって並ぶ。いちばん上のカードが部隊長、残りは左から */
+function ocrCards(img) {
+  const cols = [];
+  for (const b of ocrBanners(img)) {
+    const c = cols.find(c => Math.abs(c.x - b[0]) < 15);
+    c ? c.list.push(b) : cols.push({ x: b[0], list: [b] });
+  }
+  const out = [];
+  for (const { list } of cols) {
+    list.sort((a, b) => a[1] - b[1]);
+    for (let i = 1; i + 2 < list.length; i++) {
+      const h = list[i][3],
+        g0 = list[i][1] - list[i - 1][1],
+        g1 = list[i + 1][1] - list[i][1],
+        g2 = list[i + 2][1] - list[i + 1][1];
+      if (g0 >= 3.5 * h && g0 <= 10 * h && g1 >= 1.5 * h && g1 <= 3.4 * h && g2 >= 1.5 * h && g2 <= 3.4 * h)
+        out.push([list[i - 1], list[i], list[i + 1], list[i + 2]]);
+    }
+  }
+  if (!out.length) return out;
+  const top = out.reduce((a, c) => (c[0][1] < a[0][1] ? c : a));
+  return [top, ...out.filter(c => c !== top).sort((a, b) => a[0][0] - b[0][0])].slice(0, 4);
+}
+/* 帯の左の印が「X」(赤紫)ならXスキル */
+function ocrIsX(img, [x, y, , h]) {
+  const W = img.width,
+    w = Math.round(h * 1.4);
+  let n = 0,
+    hit = 0;
+  for (let yy = y; yy < y + h && yy < img.height; yy++)
+    for (let xx = x; xx < x + w && xx < W; xx++) {
+      const p = (yy * W + xx) * 4,
+        [hh, s, v] = ocrHsv(img.data[p], img.data[p + 1], img.data[p + 2]);
+      n++;
+      if (hh >= 140 && hh <= 178 && s >= 90 && v >= 110) hit++;
+    }
+  return n > 0 && hit / n >= 0.04;
+}
+/* 切り出して拡大したキャンバス */
+function ocrCrop(src, x, y, w, h, scale = 4) {
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * scale));
+  c.height = Math.max(1, Math.round(h * scale));
+  const g = c.getContext('2d');
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(src, x, y, w, h, 0, 0, c.width, c.height);
+  return c;
+}
+/* 白黒にする:dark(画素)が true なら黒。pad だけ白い余白を付ける */
+function ocrBinary(c, dark, pad = 0, smooth = false) {
+  const g = c.getContext('2d'),
+    img = g.getImageData(0, 0, c.width, c.height),
+    { data, width: W, height: H } = img;
+  let bit = new Uint8Array(W * H);
+  for (let p = 0; p < W * H; p++) bit[p] = dark(data[p * 4], data[p * 4 + 1], data[p * 4 + 2]) ? 1 : 0;
+  if (smooth) {
+    /* 3×3の多数決で点のノイズを消す */
+    const b2 = new Uint8Array(W * H);
+    for (let y = 1; y < H - 1; y++)
+      for (let x = 1; x < W - 1; x++) {
+        let n = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) n += bit[(y + dy) * W + x + dx];
+        b2[y * W + x] = n >= 5 ? 1 : 0;
+      }
+    bit = b2;
+  }
+  const o = document.createElement('canvas');
+  o.width = W + pad * 2;
+  o.height = H + pad * 2;
+  const og = o.getContext('2d');
+  og.fillStyle = '#fff';
+  og.fillRect(0, 0, o.width, o.height);
+  const out = og.getImageData(pad, pad, W, H);
+  for (let p = 0; p < W * H; p++) {
+    const v = bit[p] ? 0 : 255;
+    out.data[p * 4] = out.data[p * 4 + 1] = out.data[p * 4 + 2] = v;
+    out.data[p * 4 + 3] = 255;
+  }
+  og.putImageData(out, pad, pad);
+  return o;
+}
+const ocrGray = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
+/* 大津の方法でしきい値を決める */
+function ocrOtsu(c) {
+  const { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height),
+    hist = new Array(256).fill(0);
+  for (let p = 0; p < data.length; p += 4) hist[Math.round(ocrGray(data[p], data[p + 1], data[p + 2]))]++;
+  const total = data.length / 4;
+  let sum = 0;
+  for (let i = 0; i < 256; i++) sum += i * hist[i];
+  let sumB = 0,
+    wB = 0,
+    best = 0,
+    thr = 128;
+  for (let t = 0; t < 256; t++) {
+    wB += hist[t];
+    if (!wB) continue;
+    const wF = total - wB;
+    if (!wF) break;
+    sumB += t * hist[t];
+    const mB = sumB / wB,
+      mF = (sum - sumB) / wF,
+      between = wB * wF * (mB - mF) ** 2;
+    if (between > best) {
+      best = between;
+      thr = t;
+    }
+  }
+  return thr;
+}
+/* スキル名の帯から、文字認識に渡す画像を2通り作る(明るさで分ける・文字の赤茶色で分ける) */
+function ocrBandImages(src, [x, y, w, h]) {
+  const x0 = x + Math.round(h * 1.5),
+    c = ocrCrop(src, x0, Math.max(0, y - 2), Math.max(1, x + w - 14 - x0), h + 4);
+  const thr = ocrOtsu(c);
+  const a = ocrBinary(c, (r, g, b) => ocrGray(r, g, b) <= thr);
+  const b = ocrBinary(
+    c,
+    (r, g, b) => {
+      const [hh, s, v] = ocrHsv(r, g, b);
+      return (s >= 110 && (hh <= 16 || hh >= 165) && v <= 215) || v < 70;
+    },
+    20,
+    true,
+  );
+  /* そのままの濃淡(白黒にするのは文字認識に任せる) */
+  const g = ocrBinary(c, () => false);
+  g.getContext('2d').drawImage(c, 0, 0);
+  return [a, b, g];
+}
+
+/* ---------- 文字の照らし合わせ ---------- */
+/* difflib の SequenceMatcher と同じ考え方(共通部分の長さ × 2 ÷ 長さの合計) */
+function ocrRatio(a, b) {
+  const A = [...a],
+    B = [...b];
+  if (!A.length && !B.length) return 1;
+  const match = (a0, a1, b0, b1) => {
+    let best = 0,
+      bi = 0,
+      bj = 0;
+    for (let i = a0; i < a1; i++)
+      for (let j = b0; j < b1; j++) {
+        let k = 0;
+        while (i + k < a1 && j + k < b1 && A[i + k] === B[j + k]) k++;
+        if (k > best) [best, bi, bj] = [k, i, j];
+      }
+    return best ? best + match(a0, bi, b0, bj) + match(bi + best, a1, bj + best, b1) : 0;
+  };
+  return (2 * match(0, A.length, 0, B.length)) / (A.length + B.length);
+}
+/* 名前 n と読み取った文字 t の近さ(並びの近さ と 使っている文字の重なり の大きいほう) */
+function ocrScore(n, t) {
+  if (!t || !n) return 0;
+  const sn = new Set(n),
+    st = new Set(t);
+  const over = [...sn].filter(c => st.has(c)).length / sn.size;
+  return Math.max(ocrRatio(n, t), over * 0.9);
+}
+/* 読み取った文字から、スキル名の部分と TR を分ける。「LV10 鍛錬可能」のような鍛錬前はTR0 */
+const OCR_TR_CHAR = { S: 5, s: 5, O: 0, o: 0, D: 0, I: 1, l: 1, Z: 2, G: 6, b: 6 };
+function ocrSplit(t) {
+  t = String(t || '').replace(/\s/g, '');
+  const m = t.match(/T[RK]([0-9SsOoIlDZGb])/);
+  let name = m ? t.slice(0, m.index) : t;
+  name = name.split(/[LＬ][VＶYyK]/)[0].replace(/^[|｜\]】\[「『(（:;'"`]+/, '');
+  const c = m?.[1];
+  const tr = c == null ? null : /\d/.test(c) ? Number(c) : OCR_TR_CHAR[c];
+  return { name, tr: tr ?? null };
+}
+/* カタカナをひらがなにして、かな以外を落とす */
+const ocrKana = s =>
+  [...String(s || '')]
+    .map(c => (c >= 'ァ' && c <= 'ヶ' ? String.fromCharCode(c.charCodeAt(0) - 0x60) : c))
+    .filter(c => (c >= 'ぁ' && c <= 'ゖ') || c === 'ー')
+    .join('');
+
+/* ---------- 文字認識 ---------- */
+let ocrWorkerP = null;
+function ocrLoadLib() {
+  if (window.Tesseract) return Promise.resolve();
+  return new Promise((ok, ng) => {
+    const s = document.createElement('script');
+    s.src = OCR_LIB;
+    s.onload = ok;
+    s.onerror = () => ng(new Error('文字認識の読み込みに失敗しました。通信を確認してください'));
+    document.head.appendChild(s);
+  });
+}
+function ocrWorker() {
+  if (!ocrWorkerP)
+    ocrWorkerP = (async () => {
+      await ocrLoadLib();
+      const w = await Tesseract.createWorker('jpn', 1);
+      await w.setParameters({ tessedit_pageseg_mode: '7' });
+      return w;
+    })().catch(e => {
+      ocrWorkerP = null;
+      throw e;
+    });
+  return ocrWorkerP;
+}
+async function ocrText(c) {
+  const w = await ocrWorker();
+  const r = await w.recognize(c);
+  return String(r?.data?.text || '').replace(/\s/g, '');
+}
+
+/* ---------- 読み取り ---------- */
+/* 武将の候補:ひらがなの名前(読み)と、初期スキル名の近さを足して選ぶ */
+function ocrCardRank(kanas, initTexts) {
+  const out = [];
+  for (const [id, c] of M.cards) {
+    const nk = ocrKana(c.kana);
+    /* 名前の欄は上下にずらして何度か読んだので、いちばん近い読みを使う */
+    const ns = nk ? Math.max(0, ...kanas.filter(Boolean).map(k => ocrRatio(nk, k))) : 0;
+    const is = Math.max(0, ...initTexts.map(t => ocrScore(String(c.initName || ''), t)));
+    out.push({ id, score: ns + is, ns, is });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+/* 付与できて、今の部隊タイプで使えるスキル */
+const ocrSkillPool = () =>
+  [...M.skills].filter(([, d]) => toFlag(d.noAdd) !== 1 && forMode(d)).map(([id]) => id);
+/* スキルの候補(付与できるスキル。今の部隊タイプで使えるもの)。x:帯の印がXなら Xスキルだけ、そうでなければXスキル以外 */
+function ocrSkillRank(texts, x) {
+  const out = [];
+  for (const [id, d] of M.skills) {
+    if (toFlag(d.noAdd) === 1 || !forMode(d) || isX(d) !== x) continue;
+    out.push({ id, score: Math.max(0, ...texts.map(t => ocrScore(String(d.name), t))) });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+/* 画像(ImageBitmap か img)を読む。onStep(済み, 全体) で進み具合を知らせる */
+async function ocrRead(src, onStep = () => {}) {
+  const c0 = document.createElement('canvas');
+  c0.width = src.width;
+  c0.height = src.height;
+  c0.getContext('2d').drawImage(src, 0, 0);
+  const img = c0.getContext('2d').getImageData(0, 0, c0.width, c0.height);
+  const cards = ocrCards(img);
+  if (!cards.length)
+    throw new Error('カードのスキル欄が見つかりませんでした。「カード裏面」の画面か確認してください');
+  const HEAD_K = [2.8, 3.2, 3.6, 4.0];
+  const total = cards.length * (12 + HEAD_K.length);
+  let done = 0;
+  const step = () => onStep(++done, total);
+  await ocrWorker();
+  const slots = [];
+  for (const card of cards) {
+    /* 帯ごとに2通り読む */
+    const reads = [];
+    for (const b of card) {
+      const ts = [];
+      for (const v of ocrBandImages(c0, b)) {
+        ts.push(ocrSplit(await ocrText(v)));
+        step();
+      }
+      reads.push(ts);
+    }
+    /* 名前の欄(初期スキルの帯の上)。上下にずらして読み、かなのいちばん多い結果を使う */
+    const [x, y, w, h] = card[0];
+    const kanas = [];
+    for (const k of HEAD_K) {
+      const top = Math.round(y - h * k);
+      if (top >= 0) {
+        const t = ocrKana(
+          await ocrText(
+            ocrCrop(c0, x + Math.round(h * 1.8), top, w - Math.round(h * 1.8), Math.round(h * 1.5)),
+          ),
+        );
+        if (t) kanas.push(t);
+      }
+      step();
+    }
+    const trOf = ts => ts.map(t => t.tr).find(v => v != null) ?? 0;
+    const cardList = ocrCardRank(
+      kanas,
+      reads[0].map(t => t.name),
+    );
+    const sk = reads.slice(1).map((ts, j) => ({
+      list: ocrSkillRank(
+        ts.map(t => t.name),
+        ocrIsX(img, card[j + 1]),
+      ),
+      tr: trOf(ts),
+    }));
+    slots.push({
+      kana: kanas.reduce((a, t) => (t.length > a.length ? t : a), ''),
+      card: { list: cardList, tr: trOf(reads[0]) },
+      s1: sk[0],
+      s2: sk[1],
+      lim: sk[2],
+    });
+  }
+  return slots;
+}
+
+/* ---------- 画面 ---------- */
+const ocr = { open: false, busy: false, msg: '', res: null, pick: null };
+const OCR_KEYS = [
+  ['card', '武将'],
+  ['s1', '追加1'],
+  ['s2', '追加2'],
+  ['lim', '極限'],
+];
+/* 自信が低いとみなす境目(武将は 読み+初期スキル の合計、スキルは近さ) */
+const OCR_LOW = { card: 1.0, skill: 0.55 };
+const ocrLowOf = (k, x) => !x || x.score < (k === 'card' ? OCR_LOW.card : OCR_LOW.skill);
+function ocrTrOpts(d, tr, card) {
+  const t = card ? trsOf(d) : attachTrs(d);
+  return t
+    .map(e => `<option value="${N(e.tr)}"${N(e.tr) === N(tr) ? ' selected' : ''}>TR${N(e.tr)}</option>`)
+    .join('');
+}
+function renderOcr() {
+  const p = $('ocrpanel');
+  $('ocrBtn').setAttribute('aria-expanded', ocr.open);
+  p.hidden = !ocr.open;
+  if (!ocr.open) return;
+  let body = '';
+  if (ocr.res) {
+    const rows = ocr.res
+      .map((r, i) => {
+        const cells = OCR_KEYS.map(([k]) => {
+          const x = r[k],
+            sel = ocr.pick[i][k];
+          const coll = k === 'card' ? M.cards : M.skills;
+          const label = id =>
+            esc(coll.get(id)?.name ?? '') +
+            (k === 'card' ? ` (${esc(coll.get(id)?.rarity ?? '')} No.${esc(coll.get(id)?.no ?? '')})` : '');
+          const opt = id =>
+            `<option value="${esc(id)}"${id === sel.id ? ' selected' : ''}>${label(id)}</option>`;
+          const top = x.list.slice(0, 6).map(c => c.id);
+          /* 候補に正解がないときのため、残りも名前順で選べるようにする */
+          const rest = (k === 'card' ? [...M.cards.keys()] : ocrSkillPool())
+            .filter(id => !top.includes(id))
+            .sort((a, b) => String(coll.get(a)?.name).localeCompare(String(coll.get(b)?.name), 'ja'));
+          const opts = `<optgroup label="候補">${top.map(opt).join('')}</optgroup><optgroup label="ほか(名前順)">${rest.map(opt).join('')}</optgroup>`;
+          const d = k === 'card' ? cardV(M.cards.get(sel.id)) : M.skills.get(sel.id);
+          const low =
+            ocrLowOf(
+              k,
+              x.list.find(c => c.id === sel.id),
+            ) && !sel.touched;
+          return `<td class="${low ? 'ocrlow' : ''}"><select data-ocr-i="${i}" data-ocr-k="${k}" aria-label="${SLOT_NAMES[i]}の${OCR_KEYS.find(([kk]) => kk === k)[1]}"><option value="">(入れない)</option>${opts}</select>
+            ${sel.id && d ? `<select data-ocr-i="${i}" data-ocr-k="${k}" data-ocr-tr="1" aria-label="TR">${ocrTrOpts(d, sel.tr, k === 'card')}</select>` : ''}</td>`;
+        }).join('');
+        return `<tr><th>${esc(SLOT_NAMES[i])}</th>${cells}</tr>`;
+      })
+      .join('');
+    body = `<div class="ocrtable"><table><thead><tr><th></th>${OCR_KEYS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">色の付いた欄は読み取りに自信がないところです。違っていたら選び直してください。兵種は変わりません。</p>
+      <div class="bulkfoot">${button('部隊に反映する', 'id="ocrApply"')}${button('読み直す', 'id="ocrAgain"', 'btn ghost')}${button('閉じる', 'id="ocrClose"', 'btn ghost')}<span class="note" aria-live="polite">${esc(ocr.msg)}</span></div>`;
+  } else
+    body = `<p class="note">IXAの部隊画面で「カード裏面」を表示してスクショを撮り、ここで選ぶか、Ctrl+V で貼り付けてください。武将・追加スキル・極限スキル・TRを読み取ります(兵種は読み取れません)。<br>カードの文字が大きいほどよく読めます(スマホのスクショか、PCなら画面を拡大して撮るのがおすすめです)。初回は文字認識のデータ(十数MB)を読み込むので、少し時間がかかります。</p>
+      <div class="bulkfoot"><label class="btn${ocr.busy ? ' disabled' : ''}">画像を選ぶ<input id="ocrFile" type="file" accept="image/*" hidden${ocr.busy ? ' disabled' : ''}></label>${button('閉じる', 'id="ocrClose"', 'btn ghost')}<span class="note" id="ocrMsg" aria-live="polite">${esc(ocr.msg)}</span></div>`;
+  p.innerHTML = `<div class="jbhead"><strong>スクショから読み込み</strong></div>${body}`;
+}
+async function ocrRun(file) {
+  if (ocr.busy || !file) return;
+  ocr.busy = true;
+  ocr.res = null;
+  ocr.msg = '読み込み準備中…';
+  renderOcr();
+  const say = t => {
+    ocr.msg = t;
+    const m = $('ocrMsg');
+    if (m) m.textContent = t;
+  };
+  try {
+    const bmp = await createImageBitmap(file);
+    say('文字認識を準備中…(初回は時間がかかります)');
+    const res = await ocrRead(bmp, (n, all) => say(`読み取り中… ${Math.round((n / all) * 100)}%`));
+    ocr.res = res;
+    ocr.pick = res.map(r =>
+      Object.fromEntries(
+        OCR_KEYS.map(([k]) => {
+          const x = r[k],
+            id = x.list[0]?.id || '';
+          const d = id && (k === 'card' ? cardV(M.cards.get(id)) : M.skills.get(id));
+          const tr = !d
+            ? 0
+            : k === 'card'
+              ? trEntry(d, x.tr)
+                ? N(x.tr)
+                : N(trsOf(d).at(-1)?.tr)
+              : fitTr(d, x.tr);
+          return [k, { id, tr }];
+        }),
+      ),
+    );
+    ocr.msg = '';
+  } catch (e) {
+    ocr.msg = e.message || String(e);
+  }
+  ocr.busy = false;
+  renderOcr();
+}
+function ocrApply() {
+  if (!form || !ocr.pick) return;
+  ocr.pick.forEach((p, i) => {
+    const s = form.slots[i];
+    if (!s) return;
+    if (p.card.id) {
+      s.card = p.card.id;
+      s.tr = p.card.tr;
+    }
+    for (const k of ['s1', 's2', 'lim']) s[k] = p[k].id ? { id: p[k].id, tr: p[k].tr } : { id: '', tr: 0 };
+  });
+  renderCalc();
+  ocr.msg = '部隊に反映しました。兵種を確認してください';
+  renderOcr();
+}
+$('ocrBtn').addEventListener('click', () => {
+  ocr.open = !ocr.open;
+  if (!ocr.busy) ocr.msg = '';
+  renderOcr();
+});
+$('ocrpanel').addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'ocrFile') return ocrRun(t.files?.[0]);
+  const i = t.dataset.ocrI,
+    k = t.dataset.ocrK;
+  if (i == null || !k) return;
+  const p = ocr.pick[N(i)][k];
+  if (t.dataset.ocrTr) p.tr = N(t.value);
+  else {
+    p.id = t.value;
+    const d = p.id && (k === 'card' ? cardV(M.cards.get(p.id)) : M.skills.get(p.id));
+    p.tr = !d ? 0 : k === 'card' ? (trEntry(d, p.tr) ? p.tr : N(trsOf(d).at(-1)?.tr)) : fitTr(d, p.tr);
+  }
+  p.touched = true;
+  renderOcr();
+});
+$('ocrpanel').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'ocrApply') return ocrApply();
+  if (b.id === 'ocrAgain') {
+    ocr.res = ocr.pick = null;
+    ocr.msg = '';
+  } else if (b.id === 'ocrClose') ocr.open = false;
+  renderOcr();
+});
+/* パネルを開いているときは、貼り付けた画像を読む */
+document.addEventListener('paste', e => {
+  if (!ocr.open || ocr.busy) return;
+  const f = [...(e.clipboardData?.items || [])].find(x => x.type.startsWith('image/'))?.getAsFile();
+  if (f) {
+    e.preventDefault();
+    ocrRun(f);
+  }
+});

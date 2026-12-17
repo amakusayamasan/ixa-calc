@@ -59,6 +59,7 @@ const X_CARD = [
   '防御上昇率',
   '姫',
   '剣豪',
+  '読み',
 ];
 /* 攻撃と防御で値を分ける初期スキルの、防御の列 */
 const SPLIT_COL = {
@@ -140,6 +141,7 @@ const COL_HELP = [
   ['武将データ', 'カードNo', '武将を見分ける番号(同じ番号は1つだけ)'],
   ['武将データ', '初期スキル名', 'スキルデータに登録した初期スキルの名前'],
   ['武将データ', '姫・剣豪', '1なら姫・剣豪(総バフ・倍枠・兵数加算で数える)'],
+  ['武将データ', '読み', 'ひらがなの名前(ゲームのカード裏面の表記。スクショ読み込みで武将を探すのに使う)'],
   [HELP_SK, 'スキル名', 'スキルの名前。TRごとに1行(同じ名前の行をTRの数だけ並べる)'],
   [HELP_SK, '種類', '初期スキル / スキル'],
   [HELP_SK, '攻撃or防御', '攻撃 / 防御 / 攻撃・防御'],
@@ -257,6 +259,7 @@ async function downloadXlsx(withData) {
           N(c.growthDef),
           toFlag(c.hime),
           toFlag(c.kengou),
+          c.kana || '',
         ])
     : [];
   const skills = [];
@@ -434,6 +437,7 @@ const CARD_COLS = {
   growthDef: ['防御上昇率'],
   hime: '姫',
   kengou: '剣豪',
+  kana: ['読み', 'よみ', 'ふりがな'],
 };
 function planCards(cr, plan, warn) {
   const ix = headerOf(cr);
