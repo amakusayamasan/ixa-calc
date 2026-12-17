@@ -382,7 +382,9 @@ async function ocrRead(src, onStep = () => {}) {
     );
     /* 傑(帯が初期スキルだけ)は追加・極限スキルなし */
     const none = { list: [], tr: 0 };
+    /* Xスキルは3種類しかなく、読めなくても1番目の候補がほぼ当たるので、自信がなくても入れる(色は付ける) */
     const sk = reads.slice(1).map((ts, j) => ({
+      x: ocrIsX(img, card[j + 1]),
       list: ocrSkillRank(
         ts.map(t => t.name),
         ocrIsX(img, card[j + 1]),
@@ -491,7 +493,7 @@ async function ocrRun(file) {
         OCR_KEYS.map(([k]) => {
           const x = r[k],
             /* スキルは自信がなければ入れない(候補から選んでもらう)。武将は名前と初期スキルで決まるので入れる */
-            id = k !== 'card' && !ocrSure(x.list) ? '' : x.list[0]?.id || '';
+            id = k !== 'card' && !x.x && !ocrSure(x.list) ? '' : x.list[0]?.id || '';
           const d = id && (k === 'card' ? cardV(M.cards.get(id)) : M.skills.get(id));
           const tr = !d
             ? 0
