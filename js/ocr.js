@@ -344,9 +344,23 @@ async function ocrRead(src, onStep = () => {}) {
   if (!cards.length)
     throw new Error('カードのスキル欄が見つかりませんでした。「カード裏面」の画面か確認してください');
   /* 名前の欄の位置(初期スキルの帯の高さの何倍上か)。傑は経験値の行がないので近い */
-  const HEAD_K = [2.8, 3.2, 3.6, 4.0],
-    HEAD_K_J = [1.3, 1.6, 1.9, 2.2];
-  const total = cards.reduce((a, c) => a + c.length * 3 + HEAD_K.length, 0);
+  /* [何倍上か, 切り出す高さ]。高さ1.05は名前の行だけ(上の小さな「名前」の字を入れない)、1.5は欄全体 */
+  const HEAD_K = [
+      [2.3, 1.05],
+      [2.6, 1.05],
+      [2.9, 1.05],
+      [3.2, 1.05],
+      [2.8, 1.5],
+      [3.6, 1.5],
+    ],
+    HEAD_K_J = [
+      [0.9, 1.05],
+      [1.2, 1.05],
+      [1.5, 1.05],
+      [1.3, 1.5],
+      [1.9, 1.5],
+    ];
+  const total = cards.reduce((a, c) => a + c.length * 3 + (c.length === 1 ? HEAD_K_J : HEAD_K).length, 0);
   let done = 0;
   const step = () => onStep(++done, total);
   await ocrWorker();
@@ -365,12 +379,12 @@ async function ocrRead(src, onStep = () => {}) {
     /* 名前の欄(初期スキルの帯の上)。上下にずらして読み、かなのいちばん多い結果を使う */
     const [x, y, w, h] = card[0];
     const kanas = [];
-    for (const k of card.length === 1 ? HEAD_K_J : HEAD_K) {
+    for (const [k, hk] of card.length === 1 ? HEAD_K_J : HEAD_K) {
       const top = Math.round(y - h * k);
       if (top >= 0) {
         const t = ocrKana(
           await ocrText(
-            ocrCrop(c0, x + Math.round(h * 1.8), top, w - Math.round(h * 1.8), Math.round(h * 1.5)),
+            ocrCrop(c0, x + Math.round(h * 1.8), top, w - Math.round(h * 1.8), Math.round(h * hk)),
           ),
         );
         if (t) kanas.push(t);
