@@ -1320,3 +1320,9 @@ label.btn.disabled {
   opacity: 0.5;
   pointer-events: none;
 }
+.ocrnotes {
+  margin: 0 0 6px;
+  padding-left: 1.2em;
+  color: var(--danger);
+  font-size: 0.9em;
+}

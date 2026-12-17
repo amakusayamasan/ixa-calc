@@ -395,6 +395,14 @@ async function ocrRead(src, onStep = () => {}) {
     }));
     slots.push({
       kana: kanas.reduce((a, t) => (t.length > a.length ? t : a), ''),
+      /* 読み取った固有スキル名(漢字のいちばん多いもの。登録されていない武将の案内に使う) */
+      initText: reads[0]
+        .map(t => t.name)
+        .reduce(
+          (a, t) => ((t.match(/[一-龠ノ]/g) || []).length > (a.match(/[一-龠ノ]/g) || []).length ? t : a),
+          '',
+        )
+        .replace(/[A-Za-z0-9]+$/, ''),
       card: { list: cardList, tr: trOf(reads[0]) },
       s1: sk[0] || none,
       s2: sk[1] || none,
@@ -479,6 +487,7 @@ function renderOcr() {
       })
       .join('');
     body = `<p class="note">${MD().label}で使う武将・スキル(「${MD().side}」「攻撃・防御」)から選んでいます。攻撃・防御はタブを切り替えてから読み込んでください。</p><div class="ocrtable"><table><thead><tr><th></th>${OCR_KEYS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+      ${ocr.notes.some(Boolean) ? `<ul class="ocrnotes">${ocr.notes.map((n, i) => (n ? `<li>${esc(SLOT_NAMES[i])}:${esc(n)}</li>` : '')).join('')}</ul>` : ''}
       <p class="note">色の付いた欄は読み取りに自信がないところです。違っていたら候補から選び直してください。兵種は変わりません。</p>
       <div class="bulkfoot">${button('部隊に反映する', 'id="ocrApply"')}${button('読み直す', 'id="ocrAgain"', 'btn ghost')}${button('閉じる', 'id="ocrClose"', 'btn ghost')}<span class="note" aria-live="polite">${esc(ocr.msg)}</span></div>`;
   } else
@@ -510,19 +519,40 @@ async function ocrRun(file) {
   ocr.busy = false;
   renderOcr();
 }
+/* 武将として入れてよいか:名前(読み)か固有スキルのどちらかがはっきり近い */
+const ocrCardOk = c => !!c && (c.ns >= 0.7 || c.is >= 0.5 || c.score >= 1.0);
+/* 見つからなかった武将の案内。反対の部隊タイプの武将なら、タブの切り替えを案内する */
+function ocrUnknownNote(r) {
+  const what = [r.kana && `名前「${r.kana}」`, r.initText && `固有スキル「${r.initText}」`]
+    .filter(Boolean)
+    .join('・');
+  /* 名前も固有スキルも合う武将が反対の部隊タイプにいれば、タブ違い */
+  const other = r.card.list.find(c => c.is >= 0.7 && ocrCardOk(c) && !ocrForMode(M.cards.get(c.id), mode));
+  if (other)
+    return `${M.cards.get(other.id)?.name}は${MODES[mode].opp}の武将です。タブを切り替えて読み込み直してください`;
+  /* 名前だけ合う武将が反対の部隊タイプにいる */
+  const near = r.card.list.find(c => c.ns >= 0.85 && !ocrForMode(M.cards.get(c.id), mode));
+  if (near)
+    return `マスタに登録されていない武将か、${MODES[mode].opp}の武将(${M.cards.get(near.id)?.name})のようです${what ? `(読み取った${what})` : ''}`;
+  return `マスタに登録されていない武将のようです${what ? `(読み取った${what})` : ''}`;
+}
 /* 今の部隊タイプの候補から、最初に入れるものを決める */
 function ocrMakePick() {
   ocr.pickMode = mode;
-  /* 同じ名前の武将は1部隊に1人だけ。自信の高い枠から順に決め、使った名前の武将は飛ばす */
+  /* 同じ名前の武将は1部隊に1人だけ。自信の高い枠から順に決め、使った名前の武将は飛ばす。
+     名前も固有スキルも近くない武将は、マスタに登録されていないとみなして入れない */
   const cardOf = [],
     usedName = new Set();
+  ocr.notes = [];
   ocr.res
     .map((r, i) => ({ i, list: ocrList(r.card, 'card') }))
     .sort((a, b) => (b.list[0]?.score ?? 0) - (a.list[0]?.score ?? 0))
     .forEach(({ i, list }) => {
-      const c = list.find(c => !usedName.has(M.cards.get(c.id)?.name)) || list[0];
+      const c0 = list.find(c => !usedName.has(M.cards.get(c.id)?.name)) || list[0];
+      const c = ocrCardOk(c0) ? c0 : null;
       cardOf[i] = c?.id || '';
       if (c) usedName.add(M.cards.get(c.id)?.name);
+      else ocr.notes[i] = ocrUnknownNote(ocr.res[i]);
     });
   ocr.pick = ocr.res.map((r, i) =>
     Object.fromEntries(
@@ -548,11 +578,11 @@ function ocrApply() {
   ocr.pick.forEach((p, i) => {
     const s = form.slots[i];
     if (!s) return;
-    if (p.card.id) {
-      s.card = p.card.id;
-      s.tr = p.card.tr;
-    }
-    for (const k of ['s1', 's2', 'lim']) s[k] = p[k].id ? { id: p[k].id, tr: p[k].tr } : { id: '', tr: 0 };
+    /* 武将が見つからなかった枠は空にする */
+    s.card = p.card.id;
+    s.tr = p.card.id ? p.card.tr : 0;
+    for (const k of ['s1', 's2', 'lim'])
+      s[k] = p.card.id && p[k].id ? { id: p[k].id, tr: p[k].tr } : { id: '', tr: 0 };
   });
   renderCalc();
   ocr.msg = '部隊に反映しました。兵種を確認してください';
@@ -577,6 +607,7 @@ $('ocrpanel').addEventListener('change', e => {
     p.tr = !d ? 0 : k === 'card' ? (trEntry(d, p.tr) ? p.tr : N(trsOf(d).at(-1)?.tr)) : fitTr(d, p.tr);
   }
   p.touched = true;
+  if (k === 'card' && ocr.notes) ocr.notes[N(i)] = '';
   renderOcr();
 });
 $('ocrpanel').addEventListener('click', e => {
