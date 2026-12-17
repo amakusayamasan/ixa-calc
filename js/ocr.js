@@ -549,9 +549,10 @@ function ocrShareSame(img, slots) {
 /* 今の部隊タイプ(攻撃部隊・防御部隊のタブ)で使える武将・スキルだけにする */
 const ocrList = (x, k, m = mode) =>
   x.list.filter(c => ocrForMode((k === 'card' ? M.cards : M.skills).get(c.id), m));
-/* 読み取った文字(違っていたときに原因を調べやすいように)。管理者にだけ出す */
+/* 読み取った文字(違っていたときに原因を調べやすいように)。URLに ?ocrdebug を付けて開いたときだけ出す */
+const OCR_DEBUG = /[?&#]ocrdebug\b/.test(location.href);
 function ocrReadNote(r, k) {
-  if (!adminName) return '';
+  if (!OCR_DEBUG) return '';
   const t = k === 'card' ? [r.kana, r.initText].filter(Boolean) : [...new Set(r[k].read || [])];
   return t.length ? `<small class="ocrread">読み取り: ${esc(t.join(' / '))}</small>` : '';
 }
