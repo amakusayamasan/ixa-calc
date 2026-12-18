@@ -62,8 +62,8 @@ function ocrBanners(img) {
         next.push([Math.min(a, o[0]), o[1], Math.max(b, o[2]), y]);
       } else next.push([a, y, b, y]);
     }
-    /* 文字で途切れた行は3行まで待つ */
-    for (const o of open) (y - o[3] <= 3 ? next : done).push(o);
+    /* 文字で途切れた行は6行まで待つ(大きく写った帯では、文字の行で色が途切れる) */
+    for (const o of open) (y - o[3] <= 6 ? next : done).push(o);
     open = next;
   }
   done.push(...open);
